@@ -53,3 +53,26 @@ html#XenForo,html#XenForo body{background:#0c0f0e;color-scheme:dark}
 @media(min-width:641px){#XenForo .fr-box .fr-toolbar .fr-command.fr-btn{width:37px;margin:0}}
 #XenForo .fr-box .fr-toolbar .fr-command.fr-btn{padding:0!important}
 #XenForo .fr-box .fr-toolbar .fr-command.fr-btn>svg{margin:0!important;position:static;float:none}
+
+/* Thread and quick reply share the same author. */
+#XenForo .thread_view .labAvatar{padding:0;object-fit:cover;margin:0}
+#content.thread_view .threadTitleContainer>.prefix{display:block;width:fit-content;margin:0 0 10px;background:#495450;color:#ddd;border-radius:10px;padding:4px 8px;font:600 18px/21px Inter}
+#content .labTools{min-height:56px;padding:12px 20px;gap:14px;color:#c9cccb}
+#content .labTools button{font-weight:500}
+#messageList .message{border:1px solid #1e2725;border-top:0;padding:16px 20px 18px}
+#messageList .messageUserInfo{flex:0 0 66px}
+#messageList .messageUserInfo img.labAvatar{width:66px;height:66px}
+#messageList .labAuthor{height:26px;margin-bottom:10px}
+#messageList .labAuthor b,#content.thread_view .titleBar .muted b{color:#7de6df;font-weight:500}
+#messageList .labMeta{margin-top:14px}
+#content.thread_view .labReply{margin-top:0;border-radius:0 0 12px 12px;padding:12px 10px;gap:10px;border-top:0}
+#content .labReply button.labHint{min-width:0;min-height:44px;padding:10px}
+@media(max-width:600px){
+ #messageList .message{padding:12px;gap:10px}
+ #messageList .messageUserInfo{flex-basis:34px}
+ #messageList .messageUserInfo img.labAvatar{width:34px;height:34px}
+ #content .labTools{padding:10px 12px;min-height:48px;gap:10px}
+ #messageList .labMeta{font-size:12px;gap:8px}
+ #content.thread_view .labReply{border-radius:0;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+#content.thread_view .titleBar .muted:has(+ .tagBlock[hidden]){margin-bottom:0}

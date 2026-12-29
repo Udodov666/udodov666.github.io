@@ -767,8 +767,8 @@ function post(row,first){
  const li=el('li','message '+(first?'firstPost':''))
  li.id='post-'+(first?'main-':'')+row.id
  const side=el('div','messageUserInfo'),avatar=el('img','labAvatar')
- avatar.src='/zelenka-lab/lolzteam-mark.svg';avatar.alt='Гость'
- side.append(avatar,el('b','','Гость'))
+ avatar.src='/images/projects/zelscan/frames/e19e09d528f754c0.png';avatar.alt='Гость'
+ side.append(avatar)
  const info=el('div','messageInfo'),msg=el('div','messageContent'),article=el('article')
  const out=el('blockquote','messageText SelectQuoteContainer baseHtml ugc')
  out.append(parseBB(row.body));preparePost(out)
@@ -789,7 +789,7 @@ function showThread(row){
  document.body.classList.add('SelectQuotable')
  const header=el('div','titleBar'),tc=el('div','threadTitleContainer')
  const heading=el('h1','',row.title)
- if(row.prefix)heading.prepend(el('span','prefix',row.prefix+' '))
+ if(row.prefix)tc.append(el('span','prefix',row.prefix+' '))
  tc.append(heading)
  const sub=el('p','muted')
  sub.append('Тема в разделе ',localLink('Тестовый раздел',listURL),' создана пользователем ',el('b','','Гость'),' ',el('span','',stamp(row.created)),' · '+row.views+' '+new Intl.PluralRules('ru').select(row.views).replace('many','просмотров').replace('one','просмотр').replace('few','просмотра'))
@@ -799,10 +799,11 @@ function showThread(row){
   const field=el('input','textCtrl');field.value=row.tags
   line('Метки через запятую',field)
   line('',action('Сохранить',async()=>{
-   try{await api({action:'tags',tags:field.value});row.tags=field.value;tagBlock.firstChild.textContent=row.tags||'Добавить метки';modal.close()}catch(err){notify(err.message)}
+   try{await api({action:'tags',tags:field.value});row.tags=field.value;tagBlock.hidden=!row.tags;tagBlock.firstChild.textContent=row.tags||'Добавить метки';modal.close()}catch(err){notify(err.message)}
   },'button primary'))
  },'button'))
  header.append(tc,sub,tagBlock)
+ tagBlock.hidden=!row.tags
  const tools=el('div','pageNavLinkGroup threadControlHeadBlock mn-15-0-0 labTools')
  const watchLabel=()=>row.watch?'Отписаться от темы':'Подписаться на тему'
  const watch=action(watchLabel(),async()=>{
@@ -810,6 +811,7 @@ function showThread(row){
  })
  tools.append(action('Настройки темы',()=>{
   dialog('Настройки темы')
+  line('',action('Метки темы',()=>{modal.close();tagBlock.firstChild.click()},'button'))
   line('',localLink('Редактировать тему',threadURL(threadId)+'&edit','button'))
   line('',localLink('Создать тему',createURL,'button'))
   line('',localLink('Тестовый раздел',listURL,'button'))
@@ -834,7 +836,7 @@ function showThread(row){
   if(icon==='image')i.onclick=e=>{e.stopPropagation();expand();ed.focus();openPane('pop',document.getElementById('xfInsertImage-1'))}
  }
  const send=action('➤',()=>form.requestSubmit(),'labSend');send.title='Ответить'
- const av=el('img','labAvatar');av.src='/zelenka-lab/lolzteam-mark.svg'
+ const av=el('img','labAvatar');av.src='/images/projects/zelscan/frames/e19e09d528f754c0.png'
  quick.append(av,hint,box,send)
  form.hidden=true;form.after(quick)
  const expand=()=>quick.classList.add('expanded')
