@@ -10,4 +10,4 @@
 :HL["/lolzteam-lab/crop.webp","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"lolzteam-lab","h":96,"c":"$Q2"}]]
-0:{"b":"FyGOeJYVLDYW9sTDnVu5R","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"crTPJ9VzvJ6hZrHlFDvyT","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
