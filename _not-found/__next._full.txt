@@ -3,38 +3,39 @@
 3:"static/chunks/2739-503b7bfc8e58d6a2.js"
 4:"static/chunks/7258-97facec3c8f0262a.js"
 5:"static/chunks/2331-71195820d23aa1b1.js"
-6:"static/chunks/4877-617a01fc2d868d2d.js"
-7:"static/chunks/app/page-e8e8d3b497ac4d81.js"
-8:"LanguageProvider"
-9:I[92331,["6121","$2","2739","$3","7258","$4","2331","$5","4877","$6","8974","$7"],"$8"]
-a:"static/chunks/8334-ae333480464e6e56.js"
-b:"static/chunks/app/layout-a1d3e9f101ea3e88.js"
-c:"LightRaysBackground"
-d:I[21540,["6121","$2","2739","$3","7258","$4","8334","$a","2331","$5","7177","$b"],"$c"]
-e:I[92331,["6121","$2","2739","$3","7258","$4","2331","$5","4877","$6","8974","$7"],"T"]
-f:"PortfolioSidebar"
-10:I[42928,["6121","$2","2739","$3","7258","$4","8334","$a","2331","$5","7177","$b"],"$f"]
-11:"MobileNavigation"
-12:I[22858,["6121","$2","2739","$3","7258","$4","8334","$a","2331","$5","7177","$b"],"$11"]
-13:I[81726,[],""]
-14:I[41588,[],""]
-15:"static/chunks/app/not-found-f159dad4dac8682c.js"
-16:I[52739,["2739","$3","4345","$15"],""]
-1a:I[5879,[],"OutletBoundary"]
-1b:"$Sreact.suspense"
-1d:"ViewportBoundary"
-1e:I[5879,[],"$1d"]
-20:"MetadataBoundary"
-21:I[5879,[],"$20"]
-23:I[27862,[],"default",1]
+6:"static/chunks/4877-4779a5b0b30c521c.js"
+7:"static/chunks/3866-507ac68d06764494.js"
+8:"static/chunks/app/page-94835d99e227779b.js"
+9:"LanguageProvider"
+a:I[92331,["6121","$2","2739","$3","7258","$4","2331","$5","4877","$6","3866","$7","8974","$8"],"$9"]
+b:"static/chunks/8334-ae333480464e6e56.js"
+c:"static/chunks/app/layout-a1d3e9f101ea3e88.js"
+d:"LightRaysBackground"
+e:I[21540,["6121","$2","2739","$3","7258","$4","8334","$b","2331","$5","7177","$c"],"$d"]
+f:I[92331,["6121","$2","2739","$3","7258","$4","2331","$5","4877","$6","3866","$7","8974","$8"],"T"]
+10:"PortfolioSidebar"
+11:I[42928,["6121","$2","2739","$3","7258","$4","8334","$b","2331","$5","7177","$c"],"$10"]
+12:"MobileNavigation"
+13:I[22858,["6121","$2","2739","$3","7258","$4","8334","$b","2331","$5","7177","$c"],"$12"]
+14:I[81726,[],""]
+15:I[41588,[],""]
+16:"static/chunks/app/not-found-f159dad4dac8682c.js"
+17:I[52739,["2739","$3","4345","$16"],""]
+1b:I[5879,[],"OutletBoundary"]
+1c:"$Sreact.suspense"
+1e:"ViewportBoundary"
+1f:I[5879,[],"$1e"]
+21:"MetadataBoundary"
+22:I[5879,[],"$21"]
+24:I[27862,[],"default",1]
 :HL["/_next/static/css/5bac32072494026c.css","style"]
 :HL["/_next/static/css/d9e6cb8efcb145f7.css","style"]
-18:X
-19:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"not-found","children":[["$","p",null,{"className":"eyebrow","children":"404 / A small detour"}],["$","h1",null,{"children":"Not part of the collection."}],["$","p",null,{"children":"This page may have moved. There are still good things to see."}],["$","$L16",null,{"className":"back-link","href":"/#works","children":[["$","svg",null,{"data-prefix":"fas","data-icon":"arrow-left","className":"svg-inline--fa fa-arrow-left","role":"img","viewBox":"0 0 512 512","aria-hidden":"true","ref":"$undefined","children":["$","path",null,{"fill":"currentColor","d":"M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"}]}],"Back to selected works"]}]]}],null,["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]]}],"p":false,"v":null}}]]
-17:[["children",{"s":"_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L14",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$18"},"c":"$Q19"}]]
-0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/5bac32072494026c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/d9e6cb8efcb145f7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ru","className":"dark","data-scroll-behavior":"smooth","children":["$","body",null,{"className":"__variable_1535b4 antialiased","children":["$","$L9",null,{"children":[["$","$Ld",null,{}],["$","a",null,{"className":"skip-link","href":"#main-content","children":["$","$Le",null,{"children":"Перейти к содержанию"}]}],["$","$L10",null,{}],["$","$L12",null,{}],["$","main",null,{"id":"main-content","className":"portfolio-main","tabIndex":-1,"children":["$","div",null,{"className":"main-inner","children":["$","$L13",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L14",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"not-found","children":[["$","p",null,{"className":"eyebrow","children":"404 / A small detour"}],["$","h1",null,{"children":"Not part of the collection."}],["$","p",null,{"children":"This page may have moved. There are still good things to see."}],["$","$L16",null,{"className":"back-link","href":"/#works","children":[["$","svg",null,{"data-prefix":"fas","data-icon":"arrow-left","className":"svg-inline--fa fa-arrow-left","role":"img","viewBox":"0 0 512 512","aria-hidden":"true","ref":"$undefined","children":["$","path",null,{"fill":"currentColor","d":"M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"}]}],"Back to selected works"]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}],["$","div",null,{"className":"bottom-blur","aria-hidden":"true"}]]}]}]}]]}],"p":false,"v":null},"c":"$Q17"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L1e",null,{"children":"$L1f"}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":"$L22"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$23",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"Z4m_8q9zfUb1XE2NZVeAR"}
-18:C
-1f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#000000"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
-24:I[82566,[],"IconMark"]
-1c:null
-22:[["$","title","0",{"children":"Dmitii Udodov — Independent Web Designer"}],["$","meta","1",{"name":"description","content":"Независимый веб-дизайнер. Создаю цифровые продукты, интерфейсы и визуальные системы."}],["$","meta","2",{"name":"application-name","content":"Dmitii Udodov Portfolio"}],["$","meta","3",{"property":"og:title","content":"Dmitii Udodov — Independent Web Designer"}],["$","meta","4",{"property":"og:description","content":"Независимый веб-дизайнер. Создаю цифровые продукты, интерфейсы и визуальные системы."}],["$","meta","5",{"property":"og:locale","content":"ru_RU"}],["$","meta","6",{"property":"og:image","content":"https://udodov666.github.io/images/projects/rsmine/landing.png"}],["$","meta","7",{"property":"og:image:width","content":"3200"}],["$","meta","8",{"property":"og:image:height","content":"1600"}],["$","meta","9",{"property":"og:image:alt","content":"RSMine — сервис донатов для стримеров"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"Dmitii Udodov — Independent Web Designer"}],["$","meta","13",{"name":"twitter:description","content":"Независимый веб-дизайнер. Создаю цифровые продукты, интерфейсы и визуальные системы."}],["$","meta","14",{"name":"twitter:image","content":"https://udodov666.github.io/images/projects/rsmine/landing.png"}],["$","link","15",{"rel":"icon","href":"/icon.svg"}],["$","link","16",{"rel":"apple-touch-icon","href":"/icon.svg"}],["$","$L24","17",{}]]
+19:X
+1a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"not-found","children":[["$","p",null,{"className":"eyebrow","children":"404 / A small detour"}],["$","h1",null,{"children":"Not part of the collection."}],["$","p",null,{"children":"This page may have moved. There are still good things to see."}],["$","$L17",null,{"className":"back-link","href":"/#works","children":[["$","svg",null,{"data-prefix":"fas","data-icon":"arrow-left","className":"svg-inline--fa fa-arrow-left","role":"img","viewBox":"0 0 512 512","aria-hidden":"true","ref":"$undefined","children":["$","path",null,{"fill":"currentColor","d":"M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"}]}],"Back to selected works"]}]]}],null,["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}],"p":false,"v":null}}]]
+18:[["children",{"s":"_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L14",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L15",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$19"},"c":"$Q1a"}]]
+0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/5bac32072494026c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/d9e6cb8efcb145f7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ru","className":"dark","data-scroll-behavior":"smooth","children":["$","body",null,{"className":"__variable_1535b4 antialiased","children":["$","$La",null,{"children":[["$","$Le",null,{}],["$","a",null,{"className":"skip-link","href":"#main-content","children":["$","$Lf",null,{"children":"Перейти к содержанию"}]}],["$","$L11",null,{}],["$","$L13",null,{}],["$","main",null,{"id":"main-content","className":"portfolio-main","tabIndex":-1,"children":["$","div",null,{"className":"main-inner","children":["$","$L14",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L15",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"not-found","children":[["$","p",null,{"className":"eyebrow","children":"404 / A small detour"}],["$","h1",null,{"children":"Not part of the collection."}],["$","p",null,{"children":"This page may have moved. There are still good things to see."}],["$","$L17",null,{"className":"back-link","href":"/#works","children":[["$","svg",null,{"data-prefix":"fas","data-icon":"arrow-left","className":"svg-inline--fa fa-arrow-left","role":"img","viewBox":"0 0 512 512","aria-hidden":"true","ref":"$undefined","children":["$","path",null,{"fill":"currentColor","d":"M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"}]}],"Back to selected works"]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}],["$","div",null,{"className":"bottom-blur","aria-hidden":"true"}]]}]}]}]]}],"p":false,"v":null},"c":"$Q18"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L1f",null,{"children":"$L20"}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":"$L23"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$24",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"WxNfPpJNUV0HGjq9pwrOp"}
+19:C
+20:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#000000"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+25:I[82566,[],"IconMark"]
+1d:null
+23:[["$","title","0",{"children":"Dmitii Udodov — Independent Web Designer"}],["$","meta","1",{"name":"description","content":"Независимый веб-дизайнер. Создаю цифровые продукты, интерфейсы и визуальные системы."}],["$","meta","2",{"name":"application-name","content":"Dmitii Udodov Portfolio"}],["$","meta","3",{"property":"og:title","content":"Dmitii Udodov — Independent Web Designer"}],["$","meta","4",{"property":"og:description","content":"Независимый веб-дизайнер. Создаю цифровые продукты, интерфейсы и визуальные системы."}],["$","meta","5",{"property":"og:locale","content":"ru_RU"}],["$","meta","6",{"property":"og:image","content":"https://udodov666.github.io/images/projects/rsmine/landing.png"}],["$","meta","7",{"property":"og:image:width","content":"3200"}],["$","meta","8",{"property":"og:image:height","content":"1600"}],["$","meta","9",{"property":"og:image:alt","content":"RSMine — сервис донатов для стримеров"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"Dmitii Udodov — Independent Web Designer"}],["$","meta","13",{"name":"twitter:description","content":"Независимый веб-дизайнер. Создаю цифровые продукты, интерфейсы и визуальные системы."}],["$","meta","14",{"name":"twitter:image","content":"https://udodov666.github.io/images/projects/rsmine/landing.png"}],["$","link","15",{"rel":"icon","href":"/icon.svg"}],["$","link","16",{"rel":"apple-touch-icon","href":"/icon.svg"}],["$","$L25","17",{}]]

@@ -6,8 +6,9 @@
 :HL["/_next/static/css/0f6dfaefb6e221a6.css","style"]
 :HL["/_next/static/css/fdc3c869df209013.css","style"]
 :HL["/_next/static/css/5dd1aeaec1fc2d17.css","style"]
+:HL["/_next/static/css/05965d0060ba8f52.css","style"]
 :HL["/_next/static/css/90f3da5f107922ed.css","style"]
 :HL["/lolzteam-lab/crop.webp","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"lolzteam-lab","h":96,"c":"$Q2"}]]
-0:{"b":"Z4m_8q9zfUb1XE2NZVeAR","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"WxNfPpJNUV0HGjq9pwrOp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
