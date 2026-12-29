@@ -1,0 +1,97 @@
+{
+  "app": {
+    "width": 800,
+    "height": 500,
+    "source_sha256": "b20b6ac4906a5705e2df11335c3d0d56dd74d877e7e3133f04ba723c3fae6619"
+  },
+  "dossiers": {
+    "width": 800,
+    "height": 643,
+    "source_sha256": "79a0b79b33a3b834ab53cf3630024711b8e4b32208c656c952129d256bde6b22"
+  },
+  "explore": {
+    "width": 800,
+    "height": 643,
+    "source_sha256": "f45d2a557d75bf8bbb0239b54958b1592b84fa1a3888d7f62c9a5e3c1d8a86ca"
+  },
+  "billing": {
+    "width": 800,
+    "height": 534,
+    "source_sha256": "941506f0cc3649e748464e9e29b6ef9e3e48028ac354f9220d73073e6d926a74"
+  },
+  "updates": {
+    "width": 800,
+    "height": 556,
+    "source_sha256": "240689c6e80eec2418e5f98c05e836389fee9f06d4c2c397c22975c4136a66f4"
+  },
+  "search": {
+    "width": 800,
+    "height": 500,
+    "source_sha256": "0c13cf33a87d1907c38300d63e76ed4e4a4ad3c5f1a28fb7b40ae0ddd7cc1309"
+  },
+  "tariff": {
+    "width": 800,
+    "height": 500,
+    "source_sha256": "dd6eec07d0f31fe33b5b2920ee5a13c4504932676d335fea804a26e106e1b8bc"
+  },
+  "payment": {
+    "width": 800,
+    "height": 500,
+    "source_sha256": "eda695c6c96c51195de187683f56b8045b02a54afa75a3f1477a13349d734c1f"
+  },
+  "account": {
+    "width": 800,
+    "height": 500,
+    "source_sha256": "53eded05290d8154a104e6fda36f2c338abf47a1d7f1e9c6da0893b2ba06ec59"
+  },
+  "settings": {
+    "width": 800,
+    "height": 500,
+    "source_sha256": "f98fc74be0fb8f48ac9d14595762666354d7f10003796bce1a67b822fd1d3ca1"
+  },
+  "topup": {
+    "width": 800,
+    "height": 500,
+    "source_sha256": "1be27d09854fb332234c3602899b7333499ec51162923a854cef992815cffc95"
+  },
+  "notifications": {
+    "width": 800,
+    "height": 500,
+    "source_sha256": "d067c3a42d03ac799862d606641cfa5f98ea199d76e1469a39e6a0b91f2692b8"
+  },
+  "overview": {
+    "width": 800,
+    "height": 1181,
+    "source_sha256": "4ea8a9c3da85f417aa05fc5502ea6e3d29f0cd35e010bec971e0718aa805f7da"
+  },
+  "activity": {
+    "width": 800,
+    "height": 1449,
+    "source_sha256": "e69e237b762b95f097e768a50f0f2d8cda8ac4a774cc0059f518768c9ce67eb9"
+  },
+  "behavior": {
+    "width": 800,
+    "height": 1058,
+    "source_sha256": "834cbdb8327a8b754eff37d0a784e16df57813652ead91197e360a30d9f7751c"
+  },
+  "psychology": {
+    "width": 800,
+    "height": 976,
+    "source_sha256": "c1f28c3b836dee92aa5bf561b3c99e43a7b642312ac5ceb2d213d8f7117ef4a0"
+  },
+  "analysis": {
+    "width": 800,
+    "height": 1397,
+    "source_sha256": "00a1877104ade9d03133d429b35801dde4a40889b2125e6ad7f1ddf6aea88453"
+  },
+  "landing": {
+    "width": 800,
+    "height": 4259,
+    "source_sha256": "511efbfd6e696ea3cd62e8e1eeb2c455fe8639207690e01536efbd39b9c65504"
+  },
+  "about": {
+    "width": 800,
+    "height": 4895,
+    "source_sha256": "a79dbfaeea57d372f9eef5b140bdc98824eb94f8cd77bd39d82de5fb71c69b9d"
+  }
+}

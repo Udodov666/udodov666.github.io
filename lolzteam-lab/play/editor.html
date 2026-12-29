@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" id="XenForo" class="Public Cachify LoggedIn NoSidebar Responsive userLanguage--2 userStyle--52 PlatformWin32 hasJs NoTouch HasDragDrop XenForoActive">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data: https:; media-src blob:; connect-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="referrer"  content="no-referrer">
+<title>Создать тему — Lolzteam · Демо</title>
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/editor.css"><link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/tui-color-picker.min.css"><link rel="stylesheet" href="assets/tui-image-editor.min.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="assets/carousel.css?v=8">
+<script defer src="assets/viewer.js"></script><script defer src="assets/carousel.js?v=8"></script>
+<script defer src="lab.js"></script>
+<script defer src="assets/tui-color-picker.min.js"></script>
+<script defer src="assets/tui-image-editor.min.js"></script>
+<script defer src="assets/lolz-photo.js?v=1.1.1-carousel"></script>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="demo.css"></head><body class="node876 node84">
+<div class="xf-main-content">
+<div class="demo-head">
+<a href="/lolzteam-lab#idea" target="_top"><img src="/zelenka-lab/lolzteam-mark.svg" alt="">Lolzteam · Демо</a>
+<a href="editor.html?list">Мои темы</a>
+<a class="lab-home" href="/lolzteam-lab#idea" target="_top" aria-label="К кейсу"><i class="far fa-arrow-left"></i>К кейсу</a>
+</div>
+<div class="underHeaderContainer"><div id="headerMover"><main id="content" class="thread_create">
+<div class="pageWidth"><div class="pageContent"><form autocomplete="off" class="xenForm createThreadForm Preview AutoValidator" id="ThreadCreate">
+<div class="PreviewContainer" hidden="" style="">
+<div class="section"> <h3 class="subHeading">Предварительный просмотр</h3> <div class="messageText primaryContent baseHtml"></div> </div></div> <div class="createThread-header">
+			Создать тему в разделе: Тестовый раздел
+		</div> <fieldset> 
+<div class="notification_rules_block demo-examples">
+<div class="text"><span class="title">Попробуйте на готовых фото</span>
+<span class="subtitle">Или перетащите свои в редактор. Снимки и темы видны только вам до перезагрузки страницы.</span></div>
+<div class="demo-samples">
+<button class="button" id="sample-photo" type="button"><i class="far fa-image"></i>Одно фото</button>
+<button class="button" id="sample-deck" type="button"><i class="far fa-images"></i>Карусель</button>
+</div></div> <dl class="ctrlUnit" id="PrefixContainer_thread_create"> <div class="label"><label for="ctrl_prefix_id_thread_create">Префикс:</label></div> <div class="labeled"> <p class="explain">Выберите подходящий префикс</p> <select class="textCtrl TitlePrefix" id="ctrl_prefix_id_thread_create" multiple="multiple" name="prefix_id[]" style="display: none;"> <optgroup> <option value="493">Префикс 1</option> <option value="494">Префикс 2</option> <option value="495">Префикс 3</option> </optgroup> </select>
+<div class="chosen-container chosen-container-multi textCtrl TitlePrefix" id="ctrl_prefix_id_thread_create_chosen" style="width: 100%;" title=""><ul class="chosen-choices"> <li class="search-field"> <label>
+<input autocomplete="off" class="chosen-search-input default textCtrl" placeholder="Кликните, чтобы выбрать префикс" style="width: 262.328px;" type="text"/></label> </li> </ul> <div class="chosen-drop"> <ul class="chosen-results"></ul> </div></div> </div> </dl> <dl class="ctrlUnit titleUnit"> <div class="label"><label for="ctrl_title_thread_create">Заголовок:</label></div> <div class="labeled"> <p class="explain">
+							
+								Сформулируйте в нескольких словах о чем ваша тема
+							
+
+						</p> <input class="textCtrl titleCtrl" id="ctrl_title_thread_create" maxlength="100" name="title" type="text"/> </div> </dl> <dl class="ctrlUnit fullWidth"> <dt></dt> <dd>
+<div class="defEditor"> <div class="giphyTemplate" style="display: none"> <div class="GiphyBoxTooltip"> <input class="textCtrl giphySearch" maxlength="50" placeholder="Поиск" style="display: none" type="text"/> <div class="giphyWrapper scrollbar-macosx scrollbar-dynamic"> <div class="giphyContent"> <div class="giphyGifContainer"></div> <div class="giphyNotFound muted hidden">
+					Ничего не найдено.
+				</div> <div class="spinner new-spin"> </div> </div> </div> </div> </div> <div class="mask DropMask hidden full-screen-mask"> <div class="inner">
+		Перетащите файлы сюда для загрузки
+	</div> </div> <div class="mask UploadMask hidden"> <div class="inner"> <div class="spinner-new"></div> <div class="UploadMask-textGroup"> <span class="text">Загружаем файл</span> <span class="icon cancel-upload"></span> </div> </div> </div> <div class="fr-box messageText baseHtml LolzteamEditor fr-ltr fr-basic fr-top" role="application">
+<div class="fr-toolbar fr-ltr fr-desktop fr-top fr-basic">
+<div class="fr-btn-grp fr-float-left">
+<button class="fr-command fr-btn" data-cmd="clearFormatting" id="clearFormatting-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-eraser"></i><span class="fr-sr-only">Удалить форматирование</span></button>
+<button aria-pressed="false" class="fr-command fr-btn" data-cmd="bold" id="bold-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-bold"></i><span class="fr-sr-only">Полужирный</span></button>
+<button aria-pressed="false" class="fr-command fr-btn" data-cmd="italic" id="italic-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-italic"></i><span class="fr-sr-only">Курсив</span></button>
+<button aria-pressed="false" class="fr-command fr-btn" data-cmd="strikeThrough" id="strikeThrough-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-strikethrough"></i><span class="fr-sr-only">Зачёркнутый</span></button>
+<button aria-controls="dropdown-menu-fontSize-1" aria-expanded="false" aria-haspopup="true" class="fr-command fr-btn fr-dropdown fr-selection" data-cmd="fontSize" id="fontSize-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-text-height"></i><span class="fr-sr-only">Размер</span></button>
+<div aria-hidden="true" aria-labelledby="fontSize-1" class="fr-dropdown-menu" id="dropdown-menu-fontSize-1" role="listbox">
+<div class="fr-dropdown-wrapper" role="presentation"></div></div>
+<button class="fr-command fr-btn" data-cmd="textColor" id="textColor-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-adjust"></i><span class="fr-sr-only">Цвет текста</span></button></div>
+<div class="fr-btn-grp fr-float-left">
+<button aria-controls="dropdown-menu-xfAlign-1" aria-expanded="false" aria-haspopup="true" class="fr-command fr-btn fr-dropdown" data-cmd="xfAlign" id="xfAlign-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-align-left"></i><span class="fr-sr-only">Выравнивание</span></button>
+<div aria-hidden="true" aria-labelledby="xfAlign-1" class="fr-dropdown-menu" id="dropdown-menu-xfAlign-1" role="listbox">
+<div class="fr-dropdown-wrapper" role="presentation"></div></div>
+<button class="fr-command fr-btn" data-cmd="formatUL" id="formatUL-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-list-ul"></i><span class="fr-sr-only">Маркированный список</span></button>
+<button class="fr-command fr-btn" data-cmd="formatOL" id="formatOL-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-list-ol"></i><span class="fr-sr-only">Нумерованный список</span></button></div>
+<div class="fr-btn-grp fr-float-left">
+<button class="fr-command fr-btn" data-cmd="insertLink" id="insertLink-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-link"></i><span class="fr-sr-only">Ссылка</span></button>
+<button class="fr-command fr-btn" data-cmd="xfInsertImage" id="xfInsertImage-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-image"></i><span class="fr-sr-only">Вставить изображение</span></button>
+<button aria-haspopup="dialog" class="fr-command fr-btn" data-cmd="carousel" id="carousel-1" type="button"><svg aria-hidden="true" class="fr-svg" viewbox="0 0 24 24"><path d="M2 6.5v11m20-11v11M8 4h8q2 0 2 2v12q0 2-2 2H8q-2 0-2-2V6q0-2 2-2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg><span class="fr-sr-only">Карусель фото</span></button>
+<button aria-expanded="false" class="fr-command fr-btn" data-cmd="xfInsertGif" id="xfInsertGif-1" role="button" tabindex="-1" title="Вставить GIF" type="button"><svg class="fr-svg" viewbox="0 0 24 24"><path d="M11.5 9H13v6h-1.5zM9 9H6c-.6 0-1 .5-1 1v4c0 .5.4 1 1 1h3c.6 0 1-.5 1-1v-2H8.5v1.5h-2v-3H10V10c0-.5-.4-1-1-1zm10 1.5V9h-4.5v6H16v-2h2v-1.5h-2v-1z"></path></svg><span class="fr-sr-only">Вставить GIF</span></button>
+<button aria-expanded="false" class="fr-command fr-btn" data-cmd="xfSmilie" id="xfSmilie-1" role="button" tabindex="-1" title="Смайлы" type="button"><i aria-hidden="true" class="fal fa-smile"></i><span class="fr-sr-only">Смайлы</span></button>
+<button class="fr-command fr-btn" data-cmd="xfMedia" id="xfMedia-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-photo-video"></i><span class="fr-sr-only">Медиа</span></button>
+<button aria-controls="dropdown-menu-lztInsert-1" aria-expanded="false" aria-haspopup="true" class="fr-command fr-btn fr-dropdown" data-cmd="lztInsert" id="lztInsert-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-plus"></i><span class="fr-sr-only">Вставить</span></button>
+<div aria-hidden="true" aria-labelledby="lztInsert-1" class="fr-dropdown-menu" id="dropdown-menu-lztInsert-1" role="listbox">
+<div class="fr-dropdown-wrapper" role="presentation"></div></div>
+<button aria-controls="dropdown-menu-lztHide-1" aria-expanded="false" aria-haspopup="true" class="fr-command fr-btn fr-dropdown" data-cmd="lztHide" id="lztHide-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-eye-slash"></i><span class="fr-sr-only">Скрытый контент</span></button>
+<div aria-hidden="true" aria-labelledby="lztHide-1" class="fr-dropdown-menu" id="dropdown-menu-lztHide-1" role="listbox">
+<div class="fr-dropdown-wrapper" role="presentation"></div></div></div>
+<div class="fr-btn-grp fr-float-right">
+<button aria-disabled="true" class="fr-command fr-btn fr-disabled" data-cmd="undo" id="undo-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-undo"></i><span class="fr-sr-only">Откатить назад</span></button>
+<button aria-disabled="true" class="fr-command fr-btn fr-disabled" data-cmd="redo" id="redo-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-redo"></i><span class="fr-sr-only">Откатить вперед</span></button>
+<button class="fr-command fr-btn" data-cmd="xfBbCode" id="xfBbCode-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-brackets"></i><span class="fr-sr-only">Переключить BB-код</span></button>
+<button class="fr-command fr-btn" data-cmd="lztAiEnhance" id="lztAiEnhance-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-magic"></i><span class="fr-sr-only">AI улучшайзер</span></button>
+<button aria-pressed="false" class="fr-command fr-btn" data-cmd="fullscreen" id="fullscreen-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-expand"></i><span class="fr-sr-only">На весь экран</span></button>
+<button aria-controls="dropdown-menu-xfDraft-1" aria-expanded="false" aria-haspopup="true" class="fr-command fr-btn fr-dropdown" data-cmd="xfDraft" id="xfDraft-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-save"></i><span class="fr-sr-only">Черновики</span><b class="editorDraftIndicator"></b></button>
+<div aria-hidden="true" aria-labelledby="xfDraft-1" class="fr-dropdown-menu" id="dropdown-menu-xfDraft-1" role="listbox">
+<div class="fr-dropdown-wrapper" role="presentation"></div></div></div>
+<div class="fr-newline"></div></div>
+<div class="fr-wrapper show-placeholder" dir="ltr" style="overflow:auto;height:250px;">
+<div aria-disabled="false" class="fr-element fr-view fr-element-scroll-visible" contenteditable="true" dir="ltr" spellcheck="true" style="min-height: 250px;"><p><br/></p></div><span class="fr-placeholder" style="font-size: 14px; line-height: 22.4px; margin-top: 0px; padding-top: 10px; padding-left: 10px; margin-left: 0px; padding-right: 10px; margin-right: 0px; text-align: left;"></span></div>
+<div class="fr-resizer"></div>
+<div style="position: absolute"></div>
+<div class="fr-second-toolbar"><span class="fr-counter fr-wCounter" style="bottom: 1px; margin-right: 2px;">Words : 0</span></div></div>
+<textarea class="textCtrl MessageEditor LolzteamEditor" id="ctrl_message_html" name="message_html" placeholder="" style="display:none; height: 250px;"></textarea> </div></dd> </dl> </fieldset> <dl class="ctrlUnit"> <div class="label"><label>Метки:</label></div> <div class="labeled"> <p class="explain">
+							Несколько меток могут быть разделены запятыми
+							
+						</p> <input class="textCtrl TagInput" id="XenForoUniq4" name="tags" style="display: none;" type="text"/>
+<div class="taggingInput textCtrl verticalShift" id="XenForoUniq4_tagsinput" style="height: 100%;">
+<div class="addTag" id="XenForoUniq4_addTag">
+<input autocomplete="off" class="AcSingle" id="XenForoUniq4_tag" style="width: 100%;"/></div>
+<div class="tagsClear"></div></div> </div> </dl> <dl class="ctrlUnit submitUnit"> <div class="labeled"> <input class="button primary mbottom" type="submit" value="Создать тему"/> <input class="button PreviewButton JsOnly" type="button" value="Предварительный просмотр"/> </div> </dl> <fieldset> <dl class="ctrlUnit"> <div class="labeled withExplain"> <p class="explain"> <label for="ctrl_enable_schedule"> <input class="Disabler" id="ctrl_enable_schedule" name="enable_schedule" type="checkbox" value="1"/>
+				Отложить публикацию темы
+			</label> </p> <div class="disabled" id="ctrl_enable_schedule_Disabler" style="margin: 10px 0 0; display: flex; gap: 6px; flex-wrap: wrap;"> <div>
+<div class="date-picker">
+<input name="schedule_date" style="display:none" type="text"/> <div class="date-time-field textCtrl lztng-s93sqj">
+<input autocomplete="off" class="lztng-s93sqj" id="ctrl_schedule_date" placeholder="" type="text"/> </div></div> </div> <input class="textCtrl disabled" disabled="" name="schedule_time" style="min-width: 80px;" type="time"/> </div> </div> </dl> <dl class="ctrlUnit"> <div class="labeled withExplain"> <ul class="labeled labeledList"> <li> <input id="reply_group_0" name="reply_group" type="radio" value="0"/> <label for="reply_group_0">Только Команда Форума и Кураторы </label> </li> <li> <input checked="checked" id="reply_group_2" name="reply_group" type="radio" value="2"/> <label for="reply_group_2">Все </label> </li> <li> <input id="reply_group_21" name="reply_group" type="radio" value="21"/> <label for="reply_group_21">Местный и выше</label> </li> <li> <input id="reply_group_22" name="reply_group" type="radio" value="22"/> <label for="reply_group_22">Постоялец и выше</label> </li> <li> <input id="reply_group_23" name="reply_group" type="radio" value="23"/> <label for="reply_group_23">Эксперт и выше</label> </li> <li> <input id="reply_group_60" name="reply_group" type="radio" value="60"/> <label for="reply_group_60">Гуру и выше</label> </li> <li> <input id="reply_group_351" name="reply_group" type="radio" value="351"/> <label for="reply_group_351">Искусственный интеллект и выше</label> </li> <li> <label for="ctrl_comment_ignore_group"> <input id="ctrl_comment_ignore_group" name="comment_ignore_group" type="checkbox"/> Разрешить комментировать сообщения, если нет прав писать сообщения</label> </li> </ul> </div> </dl> <dl class="ctrlUnit"> <div class="label">
+		Максимальное количество сообщений:
+	</div> <div class="labeled withExplain"> <p class="explain"> <label for="ctrl_max_reply_count_enabled"> <input class="Disabler" id="ctrl_max_reply_count_enabled" name="max_reply_count_enabled" type="checkbox" value="1"/>
+				Запретить оставлять новые сообщения после превышения порога
+			</label> </p> <div class="disabled" id="ctrl_max_reply_count_enabled_Disabler" style="margin: 10px 0 0"> <input autocomplete="off" class="textCtrl large number SpinBox disabled" disabled="" min="1" name="max_reply_count" type="text"/>
+<div class="button spinBoxButton up" tabindex="-1">+</div>
+<div class="button spinBoxButton down" tabindex="-1">-</div> </div> </div> </dl> <dl class="ctrlUnit"> <div class="label">
+		Задержка перед следующим сообщением пользователя:
+	</div> <div class="labeled"> <p class="explain"> <label for="ctrl_thread_user_reply_delay_enabled"> <input class="Disabler" id="ctrl_thread_user_reply_delay_enabled" name="thread_user_reply_delay_enabled" type="checkbox" value="1"/>
+				Пользователь сможет написать следующее сообщение только после указанного времени
+			</label> </p> <div class="disabled" id="ctrl_thread_user_reply_delay_enabled_Disabler"> <input class="textCtrl large autoSize disabled" disabled="" name="thread_user_reply_delay" type="text"/> <select class="textCtrl large autoSize disabled" disabled="" name="thread_user_reply_delay_unit"> <option value="minutes">
+					‎ Минут
+				</option> <option value="hours">
+					‎ Часов
+				</option> <option value="days">
+					‎ Дней
+				</option> <option value="weeks">
+					‎ Недель
+				</option> <option value="months">
+					‎ Месяцев
+				</option> </select> </div> </div> </dl> <dl class="ctrlUnit"> <div class="label">Настройки:</div> <ul class="labeled labeledList"> <li> <input id="ctrl_dont_alert_followers" name="dont_alert_followers" type="checkbox" value="1"/> <label for="ctrl_dont_alert_followers">Не оповещать подписчиков о создании темы</label> </li> <li> <input id="ctrl_hide_contacts" name="hide_contacts" type="checkbox" value="1"/> <label for="ctrl_hide_contacts">Скрывать контакты в теме</label> </li> <li> <input checked="" id="ctrl_allow_ask_hidden_content" name="allow_ask_hidden_content" type="checkbox" value="1"/> <label for="ctrl_allow_ask_hidden_content">Разрешить просить "Личный" (если есть "хайд" в теме)</label> </li> <li> <input checked="checked" class="Disabler" id="ctrl_watch_thread" name="watch_thread" type="checkbox" value="1"/> <label for="ctrl_watch_thread">Подписаться на тему...</label> </li> <li> <input id="ctrl_watch_thread_email" name="watch_thread_email" type="checkbox"/> <label for="ctrl_watch_thread_email">и получать уведомления на электронную почту</label> </li> </ul> </dl> <div class="ToggleTriggerAnchor bbCodeSpoilerContainer createPollContainer"> <button class="button bbCodeSpoilerButton ToggleTrigger JsOnly" type="button"><span class="SpoilerTitle">Добавить голосование</span></button> <div class="SpoilerTarget bbCodeSpoilerText mn-15-0-0"> <div class="poolContainer"> <div class="header"> <h1>Добавить голосование</h1> </div> <dl class="ctrlUnit"> <div class="label"><label for="ctrl_poll_question">Вопрос:</label></div> <div class="labeled">
+<input class="textCtrl large" id="ctrl_poll_question" maxlength="100" name="poll[question]" type="text"/></div> </dl> <dl class="ctrlUnit"> <div class="label">Возможные варианты ответа:</div> <ul class="labeled labeledList PollResponseContainer"> <li class="response" style="display: none"> <input class="hidden Tooltip" name="poll[correct_response_id]" title="" type="radio" value="1"/> <input class="textCtrl large" maxlength="100" name="poll[responses][]" placeholder="Вариант ответа..." type="text"/> <span class="button poll_button-x"> <span class="icon-x-cancel"></span> </span> </li> <li class="response"> <input class="hidden Tooltip" name="poll[correct_response_id]" title="" type="radio" value="0"/> <input class="textCtrl large response" maxlength="100" name="poll[responses][]" placeholder="Вариант ответа..." type="text"/> <span class="button poll_button-x"> <span class="icon-x-cancel"></span> </span> </li> <li class="response"> <input class="hidden Tooltip" name="poll[correct_response_id]" title="" type="radio" value="1"/> <input class="textCtrl large" maxlength="100" name="poll[responses][]" placeholder="Вариант ответа..." type="text"/> <span class="button poll_button-x"> <span class="icon-x-cancel"></span> </span> </li> <input class="button smallButton FieldAdder JsOnly" type="button" value="Добавить дополнительные варианты ответа"/> </ul> </dl> <dl class="ctrlUnit"> <div class="label">Максимум разрешённых ответов:</div> <ul class="labeled labeledList"> <p class="explain">Максимальное число ответов, которое пользователь может выбрать при голосовании.</p> <li class="ui radio checkbox">
+<input checked="checked" name="poll[max_votes_type]" type="radio" value="single"/> <label>Один</label></li> <li class="ui radio checkbox">
+<input name="poll[max_votes_type]" type="radio" value="unlimited"/><label>Без ограничения</label></li> <li class="ui_radio_checkbox_reply_max">
+<input class="Disabler" id="ctrl_max_votes_type_value" name="poll[max_votes_type]" type="radio" value="number"/><label></label> <span class="disabled" id="ctrl_max_votes_type_value_Disabler"> <input autocomplete="off" class="textCtrl number large SpinBox disabled" disabled="" min="1" name="poll[max_votes_value]" style="width: 150px" type="text"/>
+<div class="button spinBoxButton up" tabindex="-1">+</div>
+<div class="button spinBoxButton down" tabindex="-1">-</div> </span> </li> </ul> </dl> <dl class="ctrlUnit"> <div class="label">Настройки:</div> <ul class="labeled labeledList"> <li><label class="ui checkbox">
+<input checked="checked" name="poll[change_vote]" type="checkbox" value="1"/>Разрешить проголосовавшим изменять их голос</label></li> <li><label class="ui checkbox">
+<input name="poll[public_votes]" type="checkbox" value="1"/>Разрешить видеть, кто как проголосовал</label></li> <li><label class="ui checkbox">
+<input checked="checked" name="poll[view_results_unvoted]" type="checkbox" value="1"/>Разрешить видеть результаты тем, кто ещё не голосовал</label></li> <li class="ui_checkbox_close_date"> <input class="Disabler" id="ctrl_poll_close" name="poll[close]" type="checkbox" value="1"/> <label for="ctrl_poll_close">Закрыть голосование после этой даты:</label> <div class="labeled disabled" id="ctrl_poll_close_Disabler"> <input class="textCtrl autoSize disabled" disabled="" name="poll[close_length]" type="text"/> <select class="textCtrl autoSize disabled" disabled="" name="poll[close_units]"> <option value="hours">Часов</option> <option selected="selected" value="days">Дней</option> <option value="weeks">Недель</option> <option value="months">Месяцев</option> </select> </div> </li> <li><label class="ui checkbox">
+<input name="poll[quiz_mode]" type="checkbox" value="1"/>Режим викторины</label></li> </ul> </dl> </div> </div> </div> </fieldset> </form></div></div></main></div></div></div>
+<template id="tpl-pop">
+<div class="fr-popup fr-desktop fr-ltr">
+<div class="fr-buttons fr-tabs" style="display: block;">
+<button aria-pressed="false" class="fr-command fr-btn fr-back" data-cmd="imageBack" id="imageBack-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-arrow-left"></i><span class="fr-sr-only">Назад</span></button>
+<button aria-pressed="false" class="fr-command fr-btn fr-active" data-cmd="imageUpload" id="imageUpload-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-upload"></i><span class="fr-sr-only">Загрузить изображение</span></button>
+<button aria-pressed="false" class="fr-command fr-btn" data-cmd="imageByURL" id="imageByURL-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-link"></i><span class="fr-sr-only">По ссылке</span></button></div>
+<div class="fr-image-upload-layer fr-layer fr-active" id="fr-image-upload-layer-1"><strong>Перетащите файлы сюда для загрузки</strong><br/>(Или нажмите сюда)<div class="fr-form">
+<input accept="image/jpeg, image/jpg, image/png, image/gif, image/webp" aria-labelledby="fr-image-upload-layer-1" class="" dir="ltr" role="button" tabindex="-1" type="file"/></div></div>
+<div class="fr-image-by-url-layer fr-layer" id="fr-image-by-url-layer-1">
+<div class="fr-input-line">
+<input aria-required="true" dir="ltr" id="fr-image-by-url-layer-text-1" placeholder="" tabindex="1" type="text"/><label for="fr-image-by-url-layer-text-1">http://</label></div>
+<div class="fr-action-buttons">
+<button class="fr-command fr-submit" data-cmd="imageInsertByURL" role="button" tabindex="2" type="button">Вставить...</button></div></div>
+<div class="fr-image-progress-bar-layer fr-layer">
+<h3 class="fr-message" tabindex="-1">Uploading</h3>
+<div class="fr-loader"><span class="fr-progress"></span></div>
+<div class="fr-action-buttons">
+<button class="fr-command fr-dismiss" data-cmd="imageDismissError" role="button" tabindex="2" type="button">OK</button></div></div></div></template>
+<template id="tpl-edit">
+<div class="fr-popup fr-desktop fr-ltr">
+<div class="fr-buttons"> <button aria-controls="dropdown-menu-imageAlign-1" aria-expanded="false" aria-haspopup="true" class="fr-command fr-btn fr-dropdown" data-cmd="imageAlign" id="imageAlign-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-align-left"></i><span class="fr-sr-only">Выравнивание</span></button>
+<div aria-hidden="true" aria-labelledby="imageAlign-1" class="fr-dropdown-menu" id="dropdown-menu-imageAlign-1" role="listbox">
+<div class="fr-dropdown-wrapper" role="presentation">
+<div class="fr-dropdown-content" role="presentation"><ul class="fr-dropdown-list" role="presentation"><li><a class="fr-command" data-cmd="imageAlign" data-param1="left" role="option" tabindex="-1"><i aria-hidden="true" class="fal fa-align-left"></i>По левому краю</a></li><li><a class="fr-command" data-cmd="imageAlign" data-param1="center" role="option" tabindex="-1"><i aria-hidden="true" class="fal fa-align-justify"></i>По центру</a></li><li><a class="fr-command" data-cmd="imageAlign" data-param1="right" role="option" tabindex="-1"><i aria-hidden="true" class="fal fa-align-right"></i>По правому краю</a></li></ul></div></div></div>
+<button class="fr-command fr-btn" data-cmd="imageSize" id="imageSize-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-arrows-alt"></i><span class="fr-sr-only">Изменить размер</span></button>
+<button class="fr-command fr-btn" data-cmd="imageAlt" id="imageAlt-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-info"></i><span class="fr-sr-only">Текст для описания</span></button>
+<div aria-orientation="vertical" class="fr-separator fr-vs" role="separator"></div>
+<button class="fr-command fr-btn" data-cmd="imageReplace" id="imageReplace-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-exchange-alt"></i><span class="fr-sr-only">Заменить</span></button>
+<button class="fr-command fr-btn" data-cmd="imageRemove" id="imageRemove-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-trash"></i><span class="fr-sr-only">Убрать</span></button>
+<div aria-orientation="vertical" class="fr-separator fr-vs fr-hidden" role="separator"></div>
+<button class="fr-command fr-btn" data-cmd="imageLink" id="imageLink-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-link"></i><span class="fr-sr-only">Ссылка</span></button>
+<button class="fr-command fr-btn fr-hidden" data-cmd="linkEdit" id="linkEdit-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-edit"></i><span class="fr-sr-only">Изменить ссылку</span></button>
+<button class="fr-command fr-btn fr-hidden" data-cmd="linkRemove" id="linkRemove-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-unlink"></i><span class="fr-sr-only">Удалить ссылку</span></button>
+<button class="fr-command fr-btn" data-cmd="imagePhotoshop" id="imagePhotoshop-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-pen"></i><span class="fr-sr-only">Редактировать изображение</span></button> </div></div></template>
+<template id="tpl-link">
+<div class="fr-popup fr-desktop fr-ltr">
+<div class="fr-buttons fr-tabs">
+<button class="fr-command fr-btn fr-back" data-cmd="imageBack" id="imageBack-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-arrow-left"></i><span class="fr-sr-only">Назад</span></button></div>
+<div class="fr-link-insert-layer fr-layer fr-active" id="fr-link-insert-layer-1">
+<div class="fr-input-line">
+<input class="fr-link-attr" dir="ltr" id="fr-link-insert-layer-url-1" name="href" placeholder="" tabindex="1" type="text"/><label for="fr-link-insert-layer-url-1">URL-адрес</label></div>
+<div class="fr-input-line" style="display: none;">
+<input class="fr-link-attr" dir="ltr" id="fr-link-insert-layer-text-1" name="text" placeholder="" tabindex="2" type="text"/><label for="fr-link-insert-layer-text-1">Текст</label></div>
+<div class="fr-action-buttons"><li>
+<input dir="ltr" id="unfurl" style="float: left;" type="checkbox"/><label for="unfurl">Показывать предпросмотр</label></li>
+<button class="fr-command fr-submit" data-cmd="linkInsert" role="button" tabindex="3" type="button">Вставить...</button></div></div></div></template>
+<template id="tpl-size">
+<div class="fr-popup fr-desktop fr-ltr">
+<div class="fr-buttons fr-tabs">
+<button aria-describedby="tippy-60" class="fr-command fr-btn fr-back" data-cmd="imageBack" id="imageBack-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-arrow-left"></i><span class="fr-sr-only">Назад</span></button></div>
+<div class="fr-image-size-layer fr-layer fr-active" id="fr-image-size-layer-1">
+<div class="fr-image-group">
+<div class="fr-input-line">
+<input class="fr-not-empty" dir="ltr" id="fr-image-size-layer-width-'1" name="width" placeholder="" tabindex="1" type="text"/><label for="fr-image-size-layer-width-'1">Ширина</label></div>
+<div class="fr-input-line">
+<input class="fr-not-empty" dir="ltr" id="fr-image-size-layer-height1" name="height" placeholder="" tabindex="1" type="text"/><label for="fr-image-size-layer-height1">Высота</label></div></div>
+<div class="fr-action-buttons">
+<button class="fr-command fr-submit" data-cmd="imageSetSize" role="button" tabindex="2" type="button">Обновить</button></div></div></div></template>
+<template id="tpl-alt">
+<div class="fr-popup fr-desktop fr-ltr">
+<div class="fr-buttons fr-tabs">
+<button class="fr-command fr-btn fr-back" data-cmd="imageBack" id="imageBack-1" role="button" tabindex="-1" type="button"><i aria-hidden="true" class="fal fa-arrow-left"></i><span class="fr-sr-only">Назад</span></button></div>
+<div class="fr-image-alt-layer fr-layer fr-active" id="fr-image-alt-layer-1">
+<div class="fr-input-line">
+<input dir="ltr" id="fr-image-alt-layer-text-1" placeholder="" tabindex="1" type="text"/><label for="fr-image-alt-layer-text-1">Текст для описания</label></div>
+<div class="fr-action-buttons">
+<button class="fr-command fr-submit" data-cmd="imageSetAlt" role="button" tabindex="2" type="button">Обновить</button></div></div></div></template>
+<button id="up" title="Наверх"><i class="far fa-chevron-up"></i></button>
+<div id="notice" role="status" hidden></div>
+<dialog id="modal"></dialog>
+<dialog id="gallery"></dialog>
+<dialog id="photo"></dialog>
+</body></html>

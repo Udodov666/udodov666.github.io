@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.69 -2 308.88 104">
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a9c68"/><stop offset="1" stop-color="#2fb67a"/></linearGradient>
+    <mask id="cutout" maskUnits="userSpaceOnUse" x="-100" y="-100" width="700" height="500"><rect x="-100" y="-100" width="700" height="500" fill="#fff"/><rect x="103.65" y="39" width="22" height="22" rx="5" transform="rotate(45 114.65 50)" fill="#000"/></mask>
+  </defs>
+  <g mask="url(#cutout)"><g transform="translate(0 50) skewX(-11.3) translate(0 -50)"><rect x="9.3" y="0" width="101.5" height="100" rx="27" fill="url(#gradient)"/><rect x="118.5" y="0" width="175.7" height="100" rx="27" fill="#2a2a29"/></g></g>
+  <path d="M27.5 44.5L46.5 58.8Q50.5 61.6 54.6 58.8L82.7 37.1L66.9 31.9L87 29.9Q92.5 29.5 92.3 35.4L90.5 55.3L84.9 39.4L62.6 67.3Q59 71.8 52 72.3Q45 72.6 40.5 65.8Z" fill="#fff"/>
+</svg>

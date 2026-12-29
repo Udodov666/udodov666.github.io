@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+
+<html class="zs-boot-done zs-ui-ready zs-auth-ok zs-noti-ready zs-bal-ready" data-zs-auth="authenticated" lang="ru"><head><meta charset="utf-8"/><meta content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; form-action 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/><link href="./inter.css" rel="stylesheet"/>
+<style>/* zs-dashboard-sidebar-fix: скрыть переключатель вариантов меню и убрать FOUC-прыжок */
+#sidebarLab .sb-variant-switcher{display:none!important}
+.sidebar:not(#sidebarLab):not(.zs-sb-skeleton){visibility:hidden!important}
+#sidebarLab.sidebar{visibility:visible!important}
+.sidebar.zs-sb-skeleton{visibility:visible!important}
+html:not(.zs-auth-ok) body>.frame{display:none!important}
+.zs-auth-shell{position:fixed;z-index:2147483000;inset:0;display:grid;place-items:center;padding:24px;background:#090a0c;color:#f5f5f7;font-family:Inter,system-ui,sans-serif}
+.zs-auth-card{width:min(360px,100%);text-align:center}
+.zs-auth-title{margin:0 0 8px;font-size:18px}.zs-auth-copy{margin:0 0 18px;color:#92959d;font-size:13px;line-height:1.5}
+.zs-auth-action{height:44px;padding:0 20px;border:0;border-radius:12px;background:#f5f5f7;color:#090a0c;font:700 14px Inter,sans-serif;cursor:pointer}.zs-auth-action:hover{background:#fff}
+.zs-auth-spinner{width:26px;height:26px;margin:auto;border:3px solid rgba(255,255,255,.14);border-top-color:#b8bbc2;border-radius:50%;animation:zs-auth-spin .8s linear infinite}@keyframes zs-auth-spin{to{transform:rotate(360deg)}}
+html[data-zs-auth="pending"] .zs-auth-title,html[data-zs-auth="pending"] .zs-auth-copy,html[data-zs-auth="pending"] .zs-auth-login,html[data-zs-auth="pending"] .zs-auth-retry{display:none}html[data-zs-auth="guest"] .zs-auth-spinner,html[data-zs-auth="guest"] .zs-auth-retry{display:none}html[data-zs-auth="error"] .zs-auth-spinner,html[data-zs-auth="error"] .zs-auth-login{display:none}html.zs-auth-ok .zs-auth-shell{display:none!important}</style>
+<title>zelscan · Дашборд</title>
+<link href="/images/projects/zelscan/frames/eba5f2d99cfc10a5.css" rel="stylesheet">
+<link href="/images/projects/zelscan/frames/4402a82e1e74c353.css" rel="stylesheet"/>
+<link href="/images/projects/zelscan/frames/d6fd725c1db8ef39.css" rel="stylesheet"/>
+<link href="/images/projects/zelscan/frames/1da0ba2e7732ba49.css" rel="stylesheet"/>
+<link href="/images/projects/zelscan/frames/9628e5a6b4ebab8e.css" rel="stylesheet"/>
+<link href="/images/projects/zelscan/frames/a9040eb8919e2070.css" rel="stylesheet"/>
+<link href="/images/projects/zelscan/frames/52aa311138759ecc.css" rel="stylesheet"/><link href="/images/projects/zelscan/frames/843546793555999f.css" rel="stylesheet"/><link href="/images/projects/zelscan/frames/4b097438abc57479.css" rel="stylesheet"/>
+<link href="/images/projects/zelscan/frames/32c8e78a32f12e3d.css" rel="stylesheet"/>
+<link href="/images/projects/zelscan/frames/5190333c3e0d1f55.css" rel="stylesheet"/>
+<link href="/images/projects/zelscan/frames/286a5ec79a796e0f.css" rel="stylesheet"/><link data-zs-settings-css="1" href="/images/projects/zelscan/frames/3fbd6dc4012b0476.css" rel="stylesheet"/><link data-zs-noti-css="1" href="/images/projects/zelscan/frames/d6fd725c1db8ef39.css" rel="stylesheet"/><style id="zs-forum-status-host-reset-css">.acc-menu-user.zs-forum-status-host{background:transparent!important;border-color:transparent!important;box-shadow:none!important}.acc-menu-user.zs-forum-status-host:before,.acc-menu-user.zs-forum-status-host:after{display:none!important}</style><style>html,body{scrollbar-width:none!important}*{transition:none!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;caret-color:transparent!important}body{pointer-events:auto!important} #sInput{caret-color:transparent!important}</style></link></head>
+<body style=""><section aria-live="polite" class="zs-auth-shell" id="zsAuthShell"><div class="zs-auth-card"><div aria-hidden="true" class="zs-auth-spinner"></div><h1 class="zs-auth-title" id="zsAuthTitle">Проверяем сессию</h1><p class="zs-auth-copy" id="zsAuthCopy">Подождите несколько секунд.</p><button class="zs-auth-action zs-auth-login" data-action="open-oauth" type="button">Войти через Lolzteam</button><button class="zs-auth-action zs-auth-retry" data-zs-auth-retry="" type="button">Повторить</button></div></section><div class="frame">
+<header class="header">
+<div class="h-left">
+<a aria-label="Zelscan — дашборд" class="brand-logo is-entered" href="#"><svg aria-hidden="true" class="brand-firma" fill="none" viewBox="0 0 24 24"><path class="brand-petal" d="M16.9854 0.0755556C15.8488 -0.0892432 14.7326 0.0106677 13.6714 0.423398C11.7918 1.15443 10.9008 2.76056 11.3014 4.60852C11.9824 7.75033 15.1785 10.1016 18.5259 9.87732C19.6469 9.80222 20.639 9.38204 21.4535 8.59536C22.911 7.18736 22.8423 4.82199 22.0079 3.35017C20.9374 1.46192 19.2428 0.426919 16.9854 0.0755556Z" fill="white"></path><path class="brand-petal" d="M7.95432 2.89937C7.2596 2.38735 6.45838 2.22314 5.61431 2.32881C2.15556 2.76196 0.0273265 5.9032 0.396983 8.98111C0.504444 9.87546 0.961794 10.6226 1.85715 11.0217C2.82886 11.4549 3.83635 11.3993 4.80915 11.054C7.3231 10.1613 8.71187 8.3768 9.01922 5.85364C9.15096 4.77177 8.92846 3.7194 7.95432 2.89937Z" fill="white"></path><path class="brand-petal" d="M20.3538 12.0455C19.0856 11.7084 17.8787 11.9679 16.7565 12.594C14.1016 14.0754 12.8678 17.1719 13.5213 19.9688C13.8196 21.2457 14.5148 22.2846 15.7623 22.8876C17.2792 23.621 18.7562 23.3506 20.1249 22.5241C21.8866 21.4602 22.7928 19.8373 23.2141 17.8557C23.3651 16.8387 23.3692 15.8283 23.0623 14.8321C22.6432 13.4723 21.8312 12.4382 20.3538 12.0455Z" fill="white"></path><path class="brand-petal" d="M11.2852 18.6781C10.8273 15.3179 7.22616 12.7983 3.77082 13.4494C0.170124 14.1281 -0.842149 17.7901 0.692199 20.2977C1.65495 21.8709 3.15443 22.7137 5.02563 23.1419C5.91051 23.3188 6.79642 23.3532 7.69517 23.2221C10.2412 22.8505 11.6175 21.1183 11.2852 18.6781Z" fill="white"></path></svg><img alt="Zelscan" class="brand-text" src="/images/projects/zelscan/frames/c11693a23cdec7a7.svg"/></a>
+<div class="search" role="search">
+<svg fill="none" height="18" stroke="#424242" stroke-linecap="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4-4"></path></svg>
+<input aria-label="Поиск по нику или ссылке" class="search-input" enterkeyhint="search" inputmode="search" placeholder="Поиск по нику или ссылке.." type="text" value=""/>
+<ul class="search-drop" hidden="" role="listbox"></ul>
+<button aria-label="Закрыть поиск" class="zs-search-close" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+</div>
+<div class="h-right">
+<div class="bal-wrap"><button class="bal-pill" data-zs-hidden="1" id="balPill" style="display: none;" type="button">
+<svg fill="currentColor" viewBox="0 0 24 24"><g transform="translate(1.7,0)"><path clip-rule="evenodd" d="M4 6h12.5a2 2 0 0 1 2 2v.8H16a3.2 3.2 0 0 0 0 6.4h2.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm12 4.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z" fill-rule="evenodd"></path></g></svg>
+<span class="amt">540</span><span class="cur">₽</span>
+</button><div class="bpop bpop2"><div class="bpop-title">Баланс</div><div class="bp2-card lit"><div class="bp2-copy"><span class="k">Основной счёт</span><span class="v"><span class="bp-main">540</span><span class="u">₽</span></span></div><button class="bp2-act" data-act="topup" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Пополнить</button></div><div class="bp2-card bonus"><div class="bp2-copy"><span class="k">Бонусный счёт<span class="bp2-help">?<span class="bp2-tip">Бонусами можно оплачивать досье, как рублями. Начисляются за промокоды и бонус регистрации. Их нельзя объединить с рублями в одной покупке — валюта выбирается при оплате.</span></span></span><span class="v"><span class="bp-bonus">75</span><span class="b-badge">Б</span></span></div><button class="bp2-act" data-act="promo" type="button"><svg viewBox="0 0 24 24"><path d="M3 8.5a1.5 1.5 0 0 0 1.5-1.5h15A1.5 1.5 0 0 0 21 8.5v2a1.5 1.5 0 0 0 0 3v2a1.5 1.5 0 0 0-1.5 1.5h-15A1.5 1.5 0 0 0 3 15.5v-2a1.5 1.5 0 0 0 0-3Z"></path><path d="M9.5 8.5v7" stroke-dasharray="1.5 2"></path></svg>Промокод</button></div></div></div>
+<button aria-expanded="false" aria-haspopup="dialog" aria-label="Уведомления" class="zs-noti-trigger" data-zs-noti-trigger="" style="" type="button"><i class="fa-solid fa-bell"></i><span class="t-badge" data-open="true"><span class="t-badge-dot" style="">3</span></span></button><div class="acc-pill" id="accPill" style="display: flex !important;">
+<span class="av" id="accAv"><img alt="" src="./avatar.png"/></span>
+<span class="nm" id="accNm">Udodov</span>
+</div>
+<button class="btn-login" data-action="open-oauth" id="btnLogin" style="display: none !important;">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>
+<span>Войти через Lolzteam</span>
+</button>
+</div>
+</header>
+<div class="content">
+<aside aria-label="Основная навигация" class="sidebar" data-variant="1" id="sidebarLab">
+<div class="sidebar-inner">
+<div class="sb-nav-zone">
+<div class="sb-section-label">Навигация</div>
+<nav aria-label="Основные разделы" class="sb-nav sb-primary">
+<a aria-current="page" class="sb-item is-active" href="#">
+<span aria-hidden="true" class="sb-icon">
+<i class="fa-solid fa-house sb-icon-solid"></i>
+<svg class="sb-icon-line" viewBox="0 0 24 24">
+<path d="M3 11.5 12 4l9 7.5"></path>
+<path d="M5.5 10.5V20h13v-9.5"></path>
+<path d="M9.5 20v-6h5v6"></path>
+</svg>
+</span>
+<span class="sb-label">Дашборд</span>
+<span aria-hidden="true" class="sb-meta"></span>
+</a>
+<a class="sb-item" href="#">
+<span aria-hidden="true" class="sb-icon">
+<i class="fa-solid fa-database sb-icon-solid"></i>
+<svg class="sb-icon-line" viewBox="0 0 24 24">
+<ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+<path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>
+<path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path>
+</svg>
+</span>
+<span class="sb-label">Мои досье</span>
+<span aria-hidden="true" class="sb-meta">
+<span class="sb-count" data-count="my_dossiers">0</span>
+</span>
+</a>
+<a class="sb-item" href="#">
+<span aria-hidden="true" class="sb-icon">
+<i class="fa-solid fa-earth-europe sb-icon-solid"></i>
+<svg class="sb-icon-line" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M3 12h18"></path>
+<path d="M12 3a15 15 0 0 1 0 18"></path>
+<path d="M12 3a15 15 0 0 0 0 18"></path>
+</svg>
+</span>
+<span class="sb-label">Общие досье</span>
+<span aria-hidden="true" class="sb-meta">
+<span class="sb-count" data-count="public_dossiers" style="display: inline-flex;">9</span>
+</span>
+</a>
+<a class="sb-item has-alert" href="#">
+<span aria-hidden="true" class="sb-icon">
+<i class="fa-solid fa-receipt sb-icon-solid"></i>
+<svg class="sb-icon-line" viewBox="0 0 24 24">
+<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"></path>
+<path d="M9 8h6"></path>
+<path d="M9 12h6"></path>
+<path d="M9 16h3"></path>
+</svg>
+</span>
+<span class="sb-label">Транзакции</span>
+<span aria-hidden="true" class="sb-meta">
+<span class="sb-count" data-count="transactions" style="display: inline-flex;">9</span>
+</span>
+</a>
+</nav>
+<div aria-hidden="true" class="sb-divider"></div>
+<div class="sb-section-label is-secondary">Сервис</div>
+<nav aria-label="Сервис" class="sb-nav sb-secondary">
+<a class="sb-item" href="#">
+<span aria-hidden="true" class="sb-icon">
+<i class="fa-solid fa-newspaper sb-icon-solid"></i>
+<svg class="sb-icon-line" viewBox="0 0 24 24">
+<path d="M4 5h13v14H5a2 2 0 0 1-2-2V6"></path>
+<path d="M17 8h3v9a2 2 0 0 1-2 2h-1"></path>
+<path d="M7 8h6M7 11h6M7 14h4"></path>
+</svg>
+</span>
+<span class="sb-label">Новости</span>
+<span aria-hidden="true" class="sb-meta">
+</span>
+</a>
+</nav>
+</div>
+<div class="sb-variant-switcher" id="sidebarVariantSwitcher">
+<div class="sb-switch-row">
+<button aria-label="Предыдущий вариант меню" class="sb-switch-step" id="sidebarVariantPrev" title="Предыдущий вариант · Alt + ←" type="button">
+<svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="m15 18-6-6 6-6"></path>
+</svg>
+</button>
+<button aria-controls="sidebarVariantPicker" aria-expanded="false" aria-haspopup="dialog" class="sb-switch-current" id="sidebarVariantTrigger" type="button">
+<span class="sb-switch-copy">
+<span class="sb-switch-eyebrow">Вид меню</span>
+<span class="sb-switch-name" id="sidebarVariantName">1</span>
+</span>
+<span class="sb-switch-number" id="sidebarVariantNumber">01</span>
+</button>
+<button aria-label="Следующий вариант меню" class="sb-switch-step" id="sidebarVariantNext" title="Следующий вариант · Alt + →" type="button">
+<svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="m9 18 6-6-6-6"></path>
+</svg>
+</button>
+</div>
+<div aria-label="Выбор варианта бокового меню" class="sb-variant-picker" hidden="" id="sidebarVariantPicker" role="dialog">
+<div class="sb-picker-head">
+<div>
+<h2 class="sb-picker-title">Вариант меню</h2>
+<p class="sb-picker-sub">
+
+                    Переключение не перезагружает страницу.
+
+                  </p>
+</div>
+<span class="sb-picker-shortcut">Alt + ← →</span>
+</div>
+<section aria-label="Референс один" class="sb-picker-group">
+<h3 class="sb-picker-group-title">Референс 01</h3>
+<div class="sb-picker-grid">
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="1" type="button">
+<span class="sb-option-number">01</span>
+<span class="sb-option-label">Капсула</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="2" type="button">
+<span class="sb-option-number">02</span>
+<span class="sb-option-label">Compact</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="3" type="button">
+<span class="sb-option-number">03</span>
+<span class="sb-option-label">Icon focus</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="4" type="button">
+<span class="sb-option-number">04</span>
+<span class="sb-option-label">Quiet line</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="5" type="button">
+<span class="sb-option-number">05</span>
+<span class="sb-option-label">Bold soft</span>
+</button>
+</div>
+</section>
+<section aria-label="Референс два" class="sb-picker-group">
+<h3 class="sb-picker-group-title">Референс 02</h3>
+<div class="sb-picker-grid">
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="6" type="button">
+<span class="sb-option-number">06</span>
+<span class="sb-option-label">League rail</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="7" type="button">
+<span class="sb-option-number">07</span>
+<span class="sb-option-label">Compact rail</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="8" type="button">
+<span class="sb-option-number">08</span>
+<span class="sb-option-label">Badges</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="9" type="button">
+<span class="sb-option-number">09</span>
+<span class="sb-option-label">Dense</span>
+</button>
+</div>
+</section>
+<section aria-label="Смешанные варианты" class="sb-picker-group">
+<h3 class="sb-picker-group-title">Смешанный стиль</h3>
+<div class="sb-picker-grid">
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="10" type="button">
+<span class="sb-option-number">10</span>
+<span class="sb-option-label">Pill rail</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="11" type="button">
+<span class="sb-option-number">11</span>
+<span class="sb-option-label">Icon mix</span>
+</button>
+<button aria-pressed="false" class="sb-variant-option" data-sidebar-variant="12" type="button">
+<span class="sb-option-number">12</span>
+<span class="sb-option-label">Minimal</span>
+</button>
+</div>
+</section>
+</div>
+<span aria-live="polite" class="sb-live-region" id="sidebarVariantLive">Sidebar variant 1 applied.</span>
+</div>
+<div class="sb-bottom-group">
+<a aria-controls="zsTosOverlay" aria-expanded="false" aria-haspopup="dialog" aria-label="Пользовательское соглашение" class="sb-author-tos" href="#" id="tosTrigger" title="Пользовательское соглашение"><span aria-hidden="true" class="sb-tos-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v4h4"></path><path d="M9.5 12h5M9.5 15.5h5"></path></svg></span><span class="sb-tos-tx">Пользовательское соглашение</span></a>
+<a aria-controls="zsPrivacyOverlay" aria-expanded="false" aria-haspopup="dialog" aria-label="Политика конфиденциальности" class="sb-author-tos" href="#" id="privacyTrigger" title="Политика конфиденциальности"><span aria-hidden="true" class="sb-tos-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.1c0 4.3-2.9 8.2-7 9.8-4.1-1.6-7-5.5-7-9.8V5.6z"></path><path d="M9.3 11.7l2 2 3.6-4.2"></path></svg></span><span class="sb-tos-tx">Политика конфиденциальности</span></a>
+<div class="sb-author-row">
+<span class="sb-author-label">Создал</span>
+<div class="sb-author-badge" id="profileTrigger" title="Дмитрий Удодов">
+<div class="sb-author-av"><img alt="" src="/images/projects/zelscan/frames/e19e09d528f754c0.png"/></div>
+<span class="sb-author-name">Дмитрий Удодов</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="main">
+<div class="dash">
+<img aria-hidden="true" class="dash-squares-canvas" height="764" id="dashSquares" src="/images/projects/zelscan/frames/ed160248a9080193.webp" style="width: 1080px; height: 764px;" width="1080"/>
+<div class="dash-hero">
+<div class="dash-hero-top">
+<div class="dash-logo-wrap">
+<div aria-hidden="true" class="dash-logo">
+<div class="pos la-bl"><img alt="" class="la" src="/images/projects/zelscan/frames/bc14e5106442cce2.png"/></div>
+<div class="pos la-br"><img alt="" class="la" src="/images/projects/zelscan/frames/cfef4c73f51f4f41.png"/></div>
+<div class="pos la-tl">
+<img alt="" class="la la-s1" src="/images/projects/zelscan/frames/788fbecc98966da6.png"/>
+<img alt="" class="la la-s2" src="/images/projects/zelscan/frames/aa75ac4a766307aa.png"/>
+<img alt="" class="la la-s3" src="/images/projects/zelscan/frames/a1ff3cb8a772b489.png"/>
+<img alt="" class="la la-s4" src="/images/projects/zelscan/frames/df05c3c3cb4acff7.png"/>
+</div>
+<div class="pos la-tr">
+<img alt="" class="la la-s1" src="/images/projects/zelscan/frames/ba1216c7cf2263bb.png"/>
+<img alt="" class="la la-s2" src="/images/projects/zelscan/frames/d36e3d5788b4775b.png"/>
+<img alt="" class="la la-s3" src="/images/projects/zelscan/frames/d7928444d09f1385.png"/>
+<img alt="" class="la la-s4" src="/images/projects/zelscan/frames/694c32fe0044ed09.png"/>
+</div>
+</div>
+</div>
+<div class="dash-title">Проверь любого<br/>юзера форума</div>
+</div>
+<div class="dash-sub-wrap">
+<div class="dash-sub"><span class="dash-sub-tags"><span>Психология</span>, <span>поведение</span> и <span>активность</span></span><br/><span class="dash-sub-line">Тысячи сообщений, один отчёт.</span></div>
+</div>
+<div id="searchZone" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+<div class="sel-chip" id="selChip">
+<div class="sel-av" id="selAv"></div>
+<div style="flex:1;min-width:0">
+<div class="sel-name" id="selName"></div>
+<div class="sel-uid" id="selUid"></div>
+</div>
+<button aria-label="Очистить выбранного пользователя" class="sel-x" data-action="clear-selection">✕</button>
+</div>
+<div class="dash-search" id="searchWrap">
+<div data-active="" data-beam="bb-2" style="--beam-strength: 0.35;">
+<div class="w-full h-full"></div>
+<div data-beam-bloom=""></div>
+</div>
+<svg fill="none" height="20" stroke="#424242" stroke-linecap="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4-4"></path></svg>
+<span aria-autocomplete="list" aria-controls="dd" aria-expanded="false" class="dash-search-input" data-placeholder="Пробить по нику.." id="sInput" role="textbox">Dok</span>
+</div>
+<div class="dash-prog" id="dashProg">
+<div class="p-spin"></div>
+<div class="p-title" id="pTitle">Анализируем...</div>
+<div class="p-sub" id="pSub"></div>
+<div class="p-stages" id="pStages"></div>
+<div class="p-bar"><div class="p-fill" id="pFill"></div></div>
+</div>
+<div class="dash-err" id="dashErr">
+<svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="15"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+<span id="errTxt"></span>
+</div>
+</div>
+<div class="dash-report-line">
+<i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+<div>Работаем исключительно с публичной информацией</div>
+</div>
+</div>
+<div class="dash-recent dr3" id="rcRecent">
+<div class="dr3-head">
+<span class="dr3-title">Недавние досье</span>
+<div aria-label="Фильтр недавних досье" class="dr3-seg" role="tablist">
+<button aria-selected="true" class="active" data-mode="all" role="tab" type="button">Все</button>
+<button aria-selected="false" data-mode="mine" role="tab" type="button">Мои</button>
+</div>
+</div>
+<div class="dr3-rail"><div class="dr3-track"><a class="dr3-card" href=""><div class="dr3-top"><div class="dr3-person"><span class="dr3-av"><img alt="" referrerpolicy="no-referrer" src="./avatar.png"/></span><div class="dr3-copy"><div class="dr3-name-row"><span class="dr3-name">Doklsi</span><span class="dr3-verified"><img alt="" src="/images/projects/zelscan/frames/c8e6db95b14d5507.svg"/></span></div><div class="dr3-sub"><div class="dr3-views">10 декабря, 08:20</div></div></div></div><span class="dr3-plan dr3-plan--full"><img alt="" src="/images/projects/zelscan/frames/aa7bee1b3c453c8e.png"/><span>Полный AI</span></span></div><div class="dr3-stats"><div class="dr3-stat"><strong>32</strong><span>Темы</span></div><div class="dr3-stat"><strong>920</strong><span>Сообщений</span></div><div class="dr3-stat"><strong>100</strong><span>Стена</span></div></div></a><a class="dr3-card" href=""><div class="dr3-top"><div class="dr3-person"><span class="dr3-av"><img alt="" referrerpolicy="no-referrer" src="./avatar.png"/></span><div class="dr3-copy"><div class="dr3-name-row"><span class="dr3-name">Jargonium</span><span class="dr3-verified"><img alt="" src="/images/projects/zelscan/frames/c8e6db95b14d5507.svg"/></span></div><div class="dr3-sub"><div class="dr3-views">9 декабря, 06:46</div></div></div></div><span class="dr3-plan dr3-plan--full"><img alt="" src="/images/projects/zelscan/frames/aa7bee1b3c453c8e.png"/><span>Полный AI</span></span></div><div class="dr3-stats"><div class="dr3-stat"><strong>33</strong><span>Темы</span></div><div class="dr3-stat"><strong>1 045</strong><span>Сообщений</span></div><div class="dr3-stat"><strong>100</strong><span>Стена</span></div></div></a><a class="dr3-card" href=""><div class="dr3-top"><div class="dr3-person"><span class="dr3-av"><img alt="" referrerpolicy="no-referrer" src="./avatar.png"/></span><div class="dr3-copy"><div class="dr3-name-row"><span class="dr3-name">Orion</span><span class="dr3-verified"><img alt="" src="/images/projects/zelscan/frames/c8e6db95b14d5507.svg"/></span></div><div class="dr3-sub"><div class="dr3-views">8 декабря, 05:13</div></div></div></div><span class="dr3-plan dr3-plan--full"><img alt="" src="/images/projects/zelscan/frames/aa7bee1b3c453c8e.png"/><span>Полный AI</span></span></div><div class="dr3-stats"><div class="dr3-stat"><strong>34</strong><span>Темы</span></div><div class="dr3-stat"><strong>1 170</strong><span>Сообщений</span></div><div class="dr3-stat"><strong>100</strong><span>Стена</span></div></div></a><a class="dr3-card" href=""><div class="dr3-top"><div class="dr3-person"><span class="dr3-av"><img alt="" referrerpolicy="no-referrer" src="./avatar.png"/></span><div class="dr3-copy"><div class="dr3-name-row"><span class="dr3-name">Spring</span><span class="dr3-verified"><img alt="" src="/images/projects/zelscan/frames/c8e6db95b14d5507.svg"/></span></div><div class="dr3-sub"><div class="dr3-views">7 декабря, 03:40</div></div></div></div><span class="dr3-plan dr3-plan--full"><img alt="" src="/images/projects/zelscan/frames/aa7bee1b3c453c8e.png"/><span>Полный AI</span></span></div><div class="dr3-stats"><div class="dr3-stat"><strong>35</strong><span>Темы</span></div><div class="dr3-stat"><strong>1 295</strong><span>Сообщений</span></div><div class="dr3-stat"><strong>100</strong><span>Стена</span></div></div></a><a class="dr3-card" href=""><div class="dr3-top"><div class="dr3-person"><span class="dr3-av"><img alt="" referrerpolicy="no-referrer" src="./avatar.png"/></span><div class="dr3-copy"><div class="dr3-name-row"><span class="dr3-name">Atlas</span><span class="dr3-verified"><img alt="" src="/images/projects/zelscan/frames/c8e6db95b14d5507.svg"/></span></div><div class="dr3-sub"><div class="dr3-views">6 декабря, 02:06</div></div></div></div><span class="dr3-plan dr3-plan--full"><img alt="" src="/images/projects/zelscan/frames/aa7bee1b3c453c8e.png"/><span>Полный AI</span></span></div><div class="dr3-stats"><div class="dr3-stat"><strong>36</strong><span>Темы</span></div><div class="dr3-stat"><strong>1 420</strong><span>Сообщений</span></div><div class="dr3-stat"><strong>100</strong><span>Стена</span></div></div></a><a class="dr3-card" href=""><div class="dr3-top"><div class="dr3-person"><span class="dr3-av"><img alt="" referrerpolicy="no-referrer" src="./avatar.png"/></span><div class="dr3-copy"><div class="dr3-name-row"><span class="dr3-name">North</span><span class="dr3-verified"><img alt="" src="/images/projects/zelscan/frames/c8e6db95b14d5507.svg"/></span></div><div class="dr3-sub"><div class="dr3-views">5 декабря, 00:33</div></div></div></div><span class="dr3-plan dr3-plan--full"><img alt="" src="/images/projects/zelscan/frames/aa7bee1b3c453c8e.png"/><span>Полный AI</span></span></div><div class="dr3-stats"><div class="dr3-stat"><strong>37</strong><span>Темы</span></div><div class="dr3-stat"><strong>1 545</strong><span>Сообщений</span></div><div class="dr3-stat"><strong>100</strong><span>Стена</span></div></div></a><a class="dr3-card" href=""><div class="dr3-top"><div class="dr3-person"><span class="dr3-av"><img alt="" referrerpolicy="no-referrer" src="./avatar.png"/></span><div class="dr3-copy"><div class="dr3-name-row"><span class="dr3-name">Vector</span><span class="dr3-verified"><img alt="" src="/images/projects/zelscan/frames/c8e6db95b14d5507.svg"/></span></div><div class="dr3-sub"><div class="dr3-views">3 декабря, 23:00</div></div></div></div><span class="dr3-plan dr3-plan--full"><img alt="" src="/images/projects/zelscan/frames/aa7bee1b3c453c8e.png"/><span>Полный AI</span></span></div><div class="dr3-stats"><div class="dr3-stat"><strong>38</strong><span>Темы</span></div><div class="dr3-stat"><strong>1 670</strong><span>Сообщений</span></div><div class="dr3-stat"><strong>100</strong><span>Стена</span></div></div></a><a class="dr3-card" href=""><div class="dr3-top"><div class="dr3-person"><span class="dr3-av"><img alt="" referrerpolicy="no-referrer" src="./avatar.png"/></span><div class="dr3-copy"><div class="dr3-name-row"><span class="dr3-name">Kepler</span><span class="dr3-verified"><img alt="" src="/images/projects/zelscan/frames/c8e6db95b14d5507.svg"/></span></div><div class="dr3-sub"><div class="dr3-views">2 декабря, 21:26</div></div></div></div><span class="dr3-plan dr3-plan--full"><img alt="" src="/images/projects/zelscan/frames/aa7bee1b3c453c8e.png"/><span>Полный AI</span></span></div><div class="dr3-stats"><div class="dr3-stat"><strong>39</strong><span>Темы</span></div><div class="dr3-stat"><strong>1 795</strong><span>Сообщений</span></div><div class="dr3-stat"><strong>100</strong><span>Стена</span></div></div></a><a class="dr3-card dr3-cta" href="#"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible"><rect fill="none" height="calc(100% - 1px)" rx="23" stroke="rgba(255,255,255,.04)" stroke-dasharray="8 6" stroke-linecap="round" stroke-width="1" width="calc(100% - 1px)" x="0.5" y="0.5"><animate attributename="stroke-dashoffset" dur=".8s" from="0" repeatcount="indefinite" to="-14"></animate></rect></svg><span>Смотреть все досье</span><span class="dr3-chev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></span></a></div></div>
+</div>
+<div class="glow-canvas">
+<div class="glow c1"></div>
+<div class="glow c2"></div>
+<div class="glow c3"></div>
+<div class="glow c4"></div>
+<div class="glow c5"></div>
+<div class="glow c6"></div>
+<div class="glow c7"></div>
+<div class="glow c8"></div>
+<div class="glow c9"></div>
+<div class="glow c10"></div>
+<div class="glow c11"></div>
+<div class="glow c12"></div>
+</div>
+</div>
+<footer class="zs-page-foot" id="zsPageFoot"><div class="zpf-links"><a class="zpf-link" data-zpf-target="tosTrigger" href="#">Пользовательское соглашение</a><a class="zpf-link" data-zpf-target="privacyTrigger" href="#">Политика конфиденциальности</a></div><div class="zpf-author"><span class="zpf-badge" data-zpf-target="profileTrigger" title="Дмитрий Удодов"><span class="zpf-av"><img alt="" src="/images/projects/zelscan/frames/e19e09d528f754c0.png"/></span><span class="zpf-name">Дмитрий Удодов</span></span></div></footer></main>
+</div>
+</div>
+<div aria-labelledby="loginModalTitle" aria-modal="true" class="modal-bg" id="modalBg" role="dialog">
+<div class="modal">
+<div class="modal-title" id="loginModalTitle">Войти через Lolzteam</div>
+<div class="modal-sub">
+      Вставь свой API-токен из раздела
+      <a href="#" rel="noopener noreferrer">lolz.live/account/api</a>.
+      Токен передаётся только на наш локальный сервер.
+    </div>
+<textarea class="modal-inp" id="modalInp" placeholder="eyJhbGciOi...  или числовой токен"></textarea>
+<div class="modal-err" id="modalErr"></div>
+<div class="modal-row">
+<button class="modal-btn cancel" data-action="close-login">Отмена</button>
+<button class="modal-btn confirm" data-action="submit-token" id="modalConfirm">Войти</button>
+</div>
+</div>
+</div>
+<ul class="dash-dd" id="dd" style="top: 562px; left: 690px; width: 500px;"></ul>
+<div class="acc-menu" style="left: 1206px; top: 71px;">
+<div class="acc-menu-user"><div class="acc-menu-av"><img alt="" src="./avatar.png"/></div><div class="acc-menu-who"><div class="acc-menu-name">Udodov</div></div></div>
+<div class="bal">
+<div class="bal-card variant-4" data-acc-ready="1" data-account="rub" id="zsBalCard"><span aria-hidden="true" class="bal-card-fx"></span>
+<span aria-hidden="true" class="bal-rays"></span>
+<div class="glow-layer"></div>
+<div class="stars-container">
+<span class="star size-05" style="top:5%;right:6%;--base-opacity:0.62;--duration:5.5s;--delay:.2s;--fall-y:22px;--drift-x:8px"></span>
+<span class="star size-1" style="top:2%;right:26%;--base-opacity:0.65;--duration:6.8s;--delay:.6s;--fall-y:18px;--drift-x:-5px"></span>
+<span class="star size-05" style="top:8%;right:39%;--base-opacity:0.59;--duration:4.9s;--delay:.1s;--fall-y:20px;--drift-x:12px"></span>
+<span class="star size-1" style="top:4%;right:16%;--base-opacity:0.65;--duration:7.2s;--delay:.9s;--fall-y:15px;--drift-x:-3px"></span>
+<span class="star size-05" style="top:1%;right:49%;--base-opacity:0.62;--duration:6.1s;--delay:.4s;--fall-y:24px;--drift-x:6px"></span>
+<span class="star size-1" style="top:18%;right:9%;--base-opacity:0.52;--duration:4.8s;--delay:1.2s;--fall-y:20px;--drift-x:10px"></span>
+<span class="star size-05" style="top:25%;right:29%;--base-opacity:0.45;--duration:6.4s;--delay:.3s;--fall-y:14px;--drift-x:-7px"></span>
+<span class="star size-1" style="top:30%;right:2%;--base-opacity:0.49;--duration:5.2s;--delay:.8s;--fall-y:16px;--drift-x:5px"></span>
+<span class="star size-05" style="top:15%;right:44%;--base-opacity:0.55;--duration:7.5s;--delay:.5s;--fall-y:12px;--drift-x:-4px"></span>
+<span class="star size-1" style="top:22%;right:22%;--base-opacity:0.52;--duration:4.2s;--delay:1.0s;--fall-y:24px;--drift-x:8px"></span>
+<span class="star size-05" style="top:35%;right:14%;--base-opacity:0.42;--duration:5.9s;--delay:.7s;--fall-y:17px;--drift-x:-2px"></span>
+<span class="star size-1" style="top:12%;right:34%;--base-opacity:0.59;--duration:6.6s;--delay:.2s;--fall-y:19px;--drift-x:6px"></span>
+<span class="star size-05" style="top:45%;right:4%;--base-opacity:0.33;--duration:5.3s;--delay:.4s;--fall-y:22px;--drift-x:9px"></span>
+<span class="star size-1" style="top:52%;right:24%;--base-opacity:0.29;--duration:6.9s;--delay:.9s;--fall-y:15px;--drift-x:-6px"></span>
+<span class="star size-05" style="top:60%;right:12%;--base-opacity:0.26;--duration:4.5s;--delay:.1s;--fall-y:18px;--drift-x:4px"></span>
+<span class="star size-1" style="top:42%;right:36%;--base-opacity:0.36;--duration:7.1s;--delay:.6s;--fall-y:20px;--drift-x:-8px"></span>
+<span class="star size-05" style="top:70%;right:19%;--base-opacity:0.23;--duration:5.7s;--delay:.3s;--fall-y:14px;--drift-x:7px"></span>
+<span class="star size-1" style="top:55%;right:44%;--base-opacity:0.26;--duration:6.2s;--delay:.8s;--fall-y:16px;--drift-x:-5px"></span>
+<span class="star size-05" style="top:80%;right:6%;--base-opacity:0.20;--duration:4.1s;--delay:.5s;--fall-y:24px;--drift-x:10px"></span>
+<span class="star size-1" style="top:65%;right:29%;--base-opacity:0.23;--duration:5.0s;--delay:.2s;--fall-y:19px;--drift-x:-3px"></span>
+<span class="star size-05" style="top:90%;right:14%;--base-opacity:0.13;--duration:6.5s;--delay:.7s;--fall-y:17px;--drift-x:5px"></span>
+</div>
+<div class="sec">
+<div class="krow">
+<span class="k" id="zsAccountLabel">Основной счёт</span>
+<div aria-label="Выбор счёта" class="account-switch" role="group">
+<button aria-label="Рублёвый счёт" aria-pressed="true" class="account-btn active" data-account-button="rub" title="Рублёвый счёт" type="button">₽</button>
+<button aria-label="Бонусный счёт" aria-pressed="false" class="account-btn" data-account-button="bonus" title="Бонусный счёт" type="button">Б</button>
+</div>
+</div>
+<div class="balance-row">
+<span class="v main num" id="zsMainBalance">540 ₽</span>
+<span class="sep">/</span>
+<button aria-label="Открыть бонусный счёт" class="v inactive num" id="zsOtherBalance" type="button">75<span class="bbadge">Б</span></button>
+</div>
+<button class="topup" id="zsTopupBtn" type="button">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8.5v7M8.5 12h7"></path></svg>
+<span id="zsTopupLabel">Пополнить</span>
+</button>
+</div>
+</div>
+</div>
+<div class="acc-menu-list">
+<a class="menu-item" href="#"><span class="mi"><i class="fa-solid fa-folder-open"></i></span>Мои досье</a>
+<button class="menu-item" data-open-settings="" type="button"><span class="mi"><i class="fa-solid fa-gear"></i></span>Настройки</button>
+<a class="menu-item" href="#" rel="noopener noreferrer"><span class="mi"><i class="fa-solid fa-bullhorn"></i></span>Поддержка</a>
+<a class="menu-item" href="#"><span class="mi"><i class="fa-solid fa-receipt"></i></span>Транзакции</a>
+<div class="menu-sep"></div>
+<a class="menu-item danger" data-logout=""><span class="mi"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>Выйти</a>
+</div></div>
+<nav aria-label="Основная навигация" class="zs-tabbar"><a class="tb-item" href="#"><i aria-hidden="true" class="fa-solid fa-house"></i><span>Главная</span></a><a class="tb-item" href="#"><i aria-hidden="true" class="fa-solid fa-database"></i><span>Мои досье</span></a><a class="tb-item" href="#"><i aria-hidden="true" class="fa-solid fa-earth-europe"></i><span>Общие</span></a><a class="tb-item" href="#"><i aria-hidden="true" class="fa-solid fa-receipt"></i><span>Транзакции</span></a><a class="tb-item" href="#"><i aria-hidden="true" class="fa-solid fa-newspaper"></i><span>Новости</span></a></nav>
+<div class="modal-overlay" id="profileModal">
+<div class="zs-modal">
+<button class="zs-modal-x">
+<svg fill="none" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg"><path d="M16.45 4.55a.77.77 0 00-1.09 0L10.5 9.4 5.64 4.55a.77.77 0 10-1.09 1.09L9.4 10.5l-4.85 4.86a.77.77 0 101.09 1.09l4.86-4.86 4.86 4.86a.77.77 0 001.09-1.09L11.6 10.5l4.85-4.86a.77.77 0 000-1.09z" fill="currentColor"></path></svg>
+</button>
+<div class="modal-header">
+<img alt="" class="modal-avatar" src="/images/projects/zelscan/frames/e19e09d528f754c0.png"/>
+<div class="modal-header-info">
+<div class="modal-name">Дмитрий Удодов</div>
+<div class="modal-nick">@lolz_nickname</div>
+</div>
+</div>
+<div class="modal-desc">Product Designer &amp; AI-Integrator. Создаю проекты на стыке дизайна, кода и нейросетей под ключ.</div>
+<div class="modal-projects">
+<div class="modal-projects-lbl">Портфолио</div>
+<div class="modal-projects-scroll" data-drag-scroll-ready="true">
+<div class="modal-pcard" style='background:url("/images/projects/zelscan/frames/d37216e3a09718da.png") center/cover no-repeat;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;text-align:center'><span style="color:#fff;font-size:11px;font-weight:400;line-height:1.3;display:block">Редизайн платформы<br/>и внедрение AI</span></div>
+<div class="modal-pcard" style='background:url("/images/projects/zelscan/frames/495df11c84927f4e.png") center/cover no-repeat;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;text-align:center'><span style="color:#1C1C1E;font-size:11px;font-weight:400;line-height:1.3;display:block">Дизайн и брендинг<br/>криптообменника</span></div>
+<div class="modal-pcard" style='background:url("/images/projects/zelscan/frames/813038a5bfa00b9f.png") center/cover no-repeat;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;text-align:center'><span style="color:#fff;font-size:11px;font-weight:400;line-height:1.3;display:block">Лендинг<br/>NFT мессенджера</span></div>
+<div class="modal-pcard" style='background:url("/images/projects/zelscan/frames/04a8eb26232e2212.png") center/cover no-repeat;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;text-align:center'><span style="color:#fff;font-size:11px;font-weight:400;line-height:1.3;display:block">Креативы и баннеры<br/>для бук. компаний</span></div>
+<div class="modal-pcard" style='background:url("/images/projects/zelscan/frames/90855845f7656f98.png") center/cover no-repeat;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;text-align:center'><span style="color:#fff;font-size:11px;font-weight:400;line-height:1.3;display:block">Детейлинг чат-бот<br/>с CRM системой</span></div>
+</div>
+</div>
+<a class="modal-tg-btn" href="#">
+<img alt="Telegram" height="22" src="/images/projects/zelscan/frames/1816019fe99f74be.svg" width="22"/>
+      Написать в Telegram
+    </a>
+</div>
+</div><div aria-hidden="true" aria-labelledby="zsTosTitle" aria-modal="true" class="modal-overlay" id="zsTosOverlay" role="dialog">
+<div class="zs-modal zs-tos-modal" tabindex="-1">
+<button aria-label="Закрыть пользовательское соглашение" class="zs-modal-x" type="button"><svg fill="none" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg"><path d="M16.45 4.55a.77.77 0 00-1.09 0L10.5 9.4 5.64 4.55a.77.77 0 10-1.09 1.09L9.4 10.5l-4.85 4.86a.77.77 0 101.09 1.09l4.86-4.86 4.86 4.86a.77.77 0 001.09-1.09L11.6 10.5l4.85-4.86a.77.77 0 000-1.09z" fill="currentColor"></path></svg></button>
+<header class="zs-tos-header">
+<h2 class="modal-name" id="zsTosTitle">Пользовательское соглашение</h2>
+<p class="zs-tos-edition">Редакция от 4 сентября 2026 года</p>
+</header>
+<div class="zs-tos-body">
+<section class="zs-tos-section">
+<h3>1. Общие положения</h3>
+<p>Настоящее Пользовательское соглашение регулирует использование сервиса Zelscan. Редакция действует с 4 сентября 2026 года.</p>
+<p>Используя сервис, пользователь принимает условия настоящего соглашения.</p>
+</section>
+<section class="zs-tos-section">
+<h3>2. Принятие соглашения и возраст</h3>
+<p>Используя сервис, создавая аккаунт или заказывая отчет, пользователь подтверждает принятие настоящего соглашения.</p>
+<p>Сервис предназначен только для лиц, достигших 18 лет. Если пользователь не согласен с условиями, он обязан прекратить использование сервиса.</p>
+</section>
+<section class="zs-tos-section">
+<h3>3. Авторизация через Lolzteam</h3>
+<p>Вход выполняется посредством OAuth Lolzteam. Пользователь разрешает получить необходимые для авторизации сведения в объеме, предоставляемом Lolzteam.</p>
+<p>OAuth-токен сервисом не хранится. Пользователь отвечает за безопасность своей учетной записи Lolzteam и действий, совершенных после авторизации.</p>
+</section>
+<section class="zs-tos-section">
+<h3>4. Функции сервиса</h3>
+<p>Сервис предоставляет бесплатные функции и платные AI-отчеты по публичным данным Lolzteam. Состав, доступность и ограничения бесплатных функций могут меняться.</p>
+<p>Платный отчет формируется по выбранному пользователем объекту и является цифровым результатом работы сервиса; его содержание ограничено доступными данными и возможностями используемых моделей.</p>
+</section>
+<section class="zs-tos-section">
+<h3>5. Платежи и мерчант Lolzteam</h3>
+<p>Внутренний баланс пополняется, а расчеты за AI-отчеты проводятся исключительно через мерчанта Lolzteam. Сервис не принимает оплату иными способами, если прямо не указано обратное в интерфейсе.</p>
+<p>Стоимость и количество зачисляемых единиц показываются до подтверждения операции. Комиссии и правила платежной инфраструктуры могут определяться Lolzteam.</p>
+</section>
+<section class="zs-tos-section">
+<h3>6. Добровольная поддержка</h3>
+<p>Пользователь может отдельно оказать владельцу добровольную безвозмездную поддержку без встречного предоставления товаров, работ, услуг, единиц баланса или иных преимуществ.</p>
+<p>Такая поддержка не является оплатой AI-отчета и не создает обязанности предоставить пользователю результат или привилегию.</p>
+</section>
+<section class="zs-tos-section">
+<h3>7. Пополнение баланса для отчетов</h3>
+<p>Пополнение внутреннего баланса для последующей оплаты AI-отчетов является авансовым внесением средств на цели использования платных функций сервиса и не является добровольной поддержкой.</p>
+<p>Зачисленные единицы используются только для оплаты отчетов на условиях, показанных в интерфейсе.</p>
+</section>
+<section class="zs-tos-section">
+<h3>8. Внутренние единицы</h3>
+<p>Единицы внутреннего баланса являются техническим способом учета права оплатить функции сервиса; они не являются валютой, электронными деньгами, ценной бумагой или самостоятельным имуществом.</p>
+<p>Единицы нельзя вывести, передать другому лицу, обменять вне сервиса или использовать иначе, чем для предусмотренных платных функций.</p>
+</section>
+<section class="zs-tos-section">
+<h3>9. Списание и технические ошибки</h3>
+<p>Единицы списываются при заказе платного отчета. Если отчет не сформирован из-за подтвержденной технической ошибки сервиса, списанные единицы восстанавливаются на внутренний баланс.</p>
+<p>Восстановление может не производиться, если результат был предоставлен, ошибка вызвана действиями пользователя, недоступностью сторонней платформы либо нарушением соглашения, кроме случаев, когда закон требует иного.</p>
+</section>
+<section class="zs-tos-section">
+<h3>10. Ошибочные платежи и возвраты</h3>
+<p>При ошибочном или двойном платеже пользователь должен обратиться по контактам владельца и предоставить сведения, позволяющие проверить операцию. Возврат проводится после проверки через доступный платежный канал.</p>
+</section>
+<section class="zs-tos-section">
+<h3>11. Источники данных и отсутствие аффилированности</h3>
+<p>Сервис обрабатывает только публично доступные данные Lolzteam и не предназначен для получения закрытой информации или обхода ограничений доступа.</p>
+<p>Сервис и его владелец не аффилированы с Lolzteam, не действуют от его имени и не гарантируют доступность, точность или неизменность данных сторонней платформы.</p>
+</section>
+<section class="zs-tos-section">
+<h3>12. AI-модели и характер результатов</h3>
+<p>Для подготовки отчетов могут использоваться DeepSeek и AKI, а также связанные алгоритмы обработки. Состав моделей может меняться без ухудшения обязательных прав пользователя.</p>
+<p>AI-выводы вероятностны: они могут быть неполными, неточными или ошибочными и не являются установленными фактами, диагнозами, юридическими, финансовыми, медицинскими либо иными профессиональными советами. Существенные выводы следует проверять самостоятельно.</p>
+</section>
+<section class="zs-tos-section">
+<h3>13. Допустимое использование</h3>
+<p>Запрещено использовать сервис для травли, шантажа, доксинга, дискриминации, мошенничества, угроз, преследования или принятия незаконных решений.</p>
+<p>Также запрещены попытки получить закрытые данные, нарушить работу сервиса, обойти ограничения, выдать вероятностный AI-вывод за доказанный факт либо нарушить права третьих лиц.</p>
+</section>
+<section class="zs-tos-section">
+<h3>14. Обрабатываемые данные</h3>
+<p>Сервис может хранить ник, идентификатор пользователя, сведения о заказах и созданные досье в объеме, необходимом для работы функций, учета операций, безопасности и исполнения закона.</p>
+<p>OAuth-токен сервисом не хранится. Пользователь не должен помещать в запросы избыточные персональные, секретные или незаконно полученные сведения.</p>
+</section>
+<section class="zs-tos-section">
+<h3>15. Сроки хранения и удаление</h3>
+<p>Данные хранятся до удаления аккаунта или досье, получения обоснованного запроса на удаление либо пока хранение необходимо для работы сервиса, разрешения споров и исполнения требований закона.</p>
+<p>Пользователь может запросить удаление аккаунта или отдельного досье по контактам владельца либо через доступную функцию интерфейса. Некоторые сведения могут сохраняться в обязательном объеме и сроке, установленном законом.</p>
+</section>
+<section class="zs-tos-section">
+<h3>16. Интеллектуальная собственность</h3>
+<p>Права на программный код, дизайн, тексты, обозначения и иные материалы сервиса принадлежат владельцу или соответствующим правообладателям. Пользователю предоставляется ограниченное право использовать сервис по назначению.</p>
+<p>Запрещены копирование, распространение, модификация, декомпиляция и коммерческое использование материалов без разрешения, кроме случаев, прямо допускаемых законом. Права на исходные публичные данные сохраняются за их правообладателями.</p>
+</section>
+<section class="zs-tos-section">
+<h3>17. Ограничение доступа и блокировки</h3>
+<p>Владелец вправе временно ограничить или заблокировать доступ при нарушении соглашения, угрозе безопасности, злоупотреблении, мошенничестве или требовании закона.</p>
+<p>По возможности учитываются характер и последствия нарушения. Блокировка не отменяет обязательные возвраты и иные права пользователя, которые не могут быть ограничены законом.</p>
+</section>
+<section class="zs-tos-section">
+<h3>18. Изменение и прекращение сервиса</h3>
+<p>Владелец вправе изменять функции, технические требования, цены на будущие заказы, приостанавливать или прекращать сервис, уведомляя пользователей разумным способом, когда это возможно.</p>
+<p>Изменения не применяются задним числом к уже оплаченным и принятым обязательствам. При прекращении сервиса вопросы неиспользованного оплаченного баланса решаются по согласованию с пользователем.</p>
+</section>
+<section class="zs-tos-section">
+<h3>19. Ответственность и изменение соглашения</h3>
+<p>Сервис предоставляется с учетом технических ограничений и зависимости от сторонних платформ. В пределах, допускаемых законом, владелец не отвечает за косвенные убытки, решения пользователя на основе AI-выводов и сбои вне разумного контроля.</p>
+<p>Соглашение может изменяться; новая редакция публикуется в сервисе с датой вступления в силу.</p>
+</section>
+<section class="zs-tos-section">
+<h3>20. Заключительные положения</h3>
+<p>Если отдельное положение соглашения окажется неприменимым, остальные положения продолжают действовать. Заголовки разделов используются только для удобства.</p>
+<p>По вопросам работы сервиса, платежей или удаления данных можно обратиться в поддержку: @udodov228.</p>
+</section>
+</div>
+</div>
+</div><div aria-hidden="true" aria-labelledby="zsPrivacyTitle" aria-modal="true" class="modal-overlay" id="zsPrivacyOverlay" role="dialog">
+<div class="zs-modal zs-tos-modal" tabindex="-1">
+<button aria-label="Закрыть политику конфиденциальности" class="zs-modal-x" type="button"><svg fill="none" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg"><path d="M16.45 4.55a.77.77 0 00-1.09 0L10.5 9.4 5.64 4.55a.77.77 0 10-1.09 1.09L9.4 10.5l-4.85 4.86a.77.77 0 101.09 1.09l4.86-4.86 4.86 4.86a.77.77 0 001.09-1.09L11.6 10.5l4.85-4.86a.77.77 0 000-1.09z" fill="currentColor"></path></svg></button>
+<header class="zs-tos-header">
+<h2 class="modal-name" id="zsPrivacyTitle">Политика конфиденциальности</h2>
+<p class="zs-tos-edition">Редакция от 4 сентября 2026 года</p>
+</header>
+<div class="zs-tos-body">
+<section class="zs-tos-section">
+<h3>1. Общие сведения</h3>
+<p>Настоящая Политика конфиденциальности описывает, как сервис Zelscan собирает, использует, хранит и защищает информацию пользователей. Политика действует с 4 сентября 2026 года.</p>
+<p>Используя сервис, пользователь соглашается с условиями данной Политики.</p>
+</section>
+<section class="zs-tos-section">
+<h3>2. Какие данные собираются</h3>
+<p><strong>Авторизация:</strong> при входе через OAuth Lolzteam сервис получает публичный профиль пользователя (ник, идентификатор, аватар, публичные данные профиля) в объёме, предоставляемом платформой.</p>
+<p><strong>Технические данные:</strong> IP-адрес, User-Agent, данные cookies, информация о браузере и операционной системе, время обращения, реферер.</p>
+<p><strong>Данные использования:</strong> история заказов, созданные досье, результаты AI-анализа, логи операций, параметры запросов.</p>
+<p><strong>Платёжные данные:</strong> сведения о транзакциях внутри сервиса (суммы, статусы, идентификаторы операций). Банковские реквизиты не обрабатываются — расчёты проводятся через мерчанта Lolzteam.</p>
+</section>
+<section class="zs-tos-section">
+<h3>3. Cookies и аналогичные технологии</h3>
+<p>Сервис использует cookies для аутентификации сессий, обеспечения безопасности, запоминания настроек и аналитики использования.</p>
+<p>Сторонние сервисы (аналитика, хостинг) могут устанавливать собственные cookies в соответствии со своими политиками конфиденциальности.</p>
+<p>Пользователь может отключить cookies в настройках браузера, однако это может повлиять на работоспособность сервиса.</p>
+</section>
+<section class="zs-tos-section">
+<h3>4. Как используются данные</h3>
+<p>Собранная информация используется для:</p>
+<p>• Авторизации и управления аккаунтом;</p>
+<p>• Формирования и доставки заказов, включая AI-отчёты;</p>
+<p>• Обеспечения безопасности, предотвращения мошенничества и злоупотреблений;</p>
+<p>• Аналитики использования сервиса, улучшения функциональности и пользовательского опыта;</p>
+<p>• Обратной связи и поддержки пользователей;</p>
+<p>• Исполнения обязательных требований законодательства.</p>
+</section>
+<section class="zs-tos-section">
+<h3>5. Хранение и защита данных</h3>
+<p>Данные хранятся на защищённых серверах с использованием шифрования при передаче (TLS). Доступ к данным имеют только уполномоченные лица в объёме, необходимом для работы сервиса.</p>
+<p>Срок хранения определяется целью обработки: данные аккаунта хранятся до его удаления; логи и технические данные — до 12 месяцев; платёжные данные — в объёме и сроки, требуемые законом.</p>
+</section>
+<section class="zs-tos-section">
+<h3>6. Доступ к данным</h3>
+<p>Сервис не продаёт персональные данные пользователей.</p>
+<p>Доступ к данным ограничен и используется только в объёме, необходимом для технической работы сервиса, размещения и хранения данных на серверной инфраструктуре.</p>
+</section>
+<section class="zs-tos-section">
+<h3>7. Управление данными</h3>
+<p>Пользователь может обратиться с запросом на исправление данных или удаление аккаунта и связанных с ним данных.</p>
+<p>Для отправки запроса необходимо обратиться по контакту: @udodov228.</p>
+</section>
+<section class="zs-tos-section">
+<h3>8. Безопасность</h3>
+<p>Сервис принимает разумные меры для защиты данных от несанкционированного доступа, изменения, раскрытия или уничтожения. Тем не менее, ни один метод передачи данных через интернет не является абсолютно безопасным.</p>
+<p>Пользователь отвечает за конфиденциальность своих учётных данных Lolzteam и незамедлительно сообщает о подозрительной активности.</p>
+</section>
+<section class="zs-tos-section">
+<h3>9. Изменения Политики</h3>
+<p>Настоящая Политика может изменяться. Новая редакция публикуется в сервисе с указанием даты вступления в силу. Продолжение использования сервиса после публикации изменений означает принятие обновлённых условий.</p>
+</section>
+<section class="zs-tos-section">
+<h3>10. Контакты</h3>
+<p>По вопросам конфиденциальности, обработки данных или удалению аккаунта обращайтесь: @udodov228.</p>
+</section>
+</div>
+</div>
+</div>
+<div aria-hidden="true" aria-label="Уведомления" class="zs-noti-pop" id="zsNotiPop" role="dialog" style="left: 1019px; top: 71px;"><div class="zs-noti-head"><h2 class="zs-noti-title">Уведомления</h2><button class="zs-noti-deleteall" type="button">Удалить все</button></div><div class="zs-noti-loading" hidden="">Загрузка…</div><div class="zs-noti-empty" hidden="">Пока нет уведомлений</div><div class="zs-noti-list" role="list"><div class="zs-noti-item zs-noti-item--info" role="listitem"><span class="zs-noti-ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="M10 9v4M10 6.6v.2"></path></svg></span><div class="zs-noti-body"><div class="zs-noti-item-title"><span class="zs-noti-item-title-text">Досье готово</span><span class="zs-noti-time">1 дн назад</span></div><p class="zs-noti-text">Отчёт по пользователю Doklsi доступен в разделе «Мои досье».</p></div></div><div class="zs-noti-item zs-noti-item--info" role="listitem"><span class="zs-noti-ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="M10 9v4M10 6.6v.2"></path></svg></span><div class="zs-noti-body"><div class="zs-noti-item-title"><span class="zs-noti-item-title-text">Досье готово</span><span class="zs-noti-time">2 дн назад</span></div><p class="zs-noti-text">Отчёт по пользователю Jargonium доступен в разделе «Мои досье».</p></div></div><div class="zs-noti-item zs-noti-item--info" role="listitem"><span class="zs-noti-ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="M10 9v4M10 6.6v.2"></path></svg></span><div class="zs-noti-body"><div class="zs-noti-item-title"><span class="zs-noti-item-title-text">Досье готово</span><span class="zs-noti-time">3 дн назад</span></div><p class="zs-noti-text">Отчёт по пользователю Orion доступен в разделе «Мои досье».</p></div></div><div class="zs-noti-item zs-noti-item--info" role="listitem"><span class="zs-noti-ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="M10 9v4M10 6.6v.2"></path></svg></span><div class="zs-noti-body"><div class="zs-noti-item-title"><span class="zs-noti-item-title-text">Досье готово</span><span class="zs-noti-time">4 дн назад</span></div><p class="zs-noti-text">Отчёт по пользователю Spring доступен в разделе «Мои досье».</p></div></div><div class="zs-noti-item zs-noti-item--info" role="listitem"><span class="zs-noti-ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="M10 9v4M10 6.6v.2"></path></svg></span><div class="zs-noti-body"><div class="zs-noti-item-title"><span class="zs-noti-item-title-text">Досье готово</span><span class="zs-noti-time">6 дн назад</span></div><p class="zs-noti-text">Отчёт по пользователю Atlas доступен в разделе «Мои досье».</p></div></div><div class="zs-noti-item zs-noti-item--info" role="listitem"><span class="zs-noti-ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="M10 9v4M10 6.6v.2"></path></svg></span><div class="zs-noti-body"><div class="zs-noti-item-title"><span class="zs-noti-item-title-text">Досье готово</span><span class="zs-noti-time">05.12.2026</span></div><p class="zs-noti-text">Отчёт по пользователю North доступен в разделе «Мои досье».</p></div></div></div></div><div aria-hidden="true" class="zs-modal-bg" id="zsSettingsBg">
+<section aria-labelledby="zsSettingsTitle" aria-modal="true" class="zs-modal zs-settings-modal" id="zsSettingsDialog" role="dialog" tabindex="-1"><div class="zs-modal-inner"><header class="zs-modal-head"><h1 class="zs-modal-title" id="zsSettingsTitle">Настройки</h1><button aria-label="Закрыть настройки" class="zs-modal-x" id="zsCloseSettings" type="button"><svg fill="none" viewBox="0 0 21 21"><path d="M16.45 4.55a.77.77 0 0 0-1.09 0L10.5 9.4 5.64 4.55a.77.77 0 1 0-1.09 1.09L9.4 10.5l-4.85 4.86a.77.77 0 1 0 1.09 1.09l4.86-4.86 4.86 4.86a.77.77 0 0 0 1.09-1.09L11.6 10.5l4.85-4.86a.77.77 0 0 0 0-1.09Z" fill="currentColor"></path></svg></button></header><div class="zs-modal-body zs-settings-body">
+<section class="zs-settings-section"><div class="zs-label">Интерфейс</div><div class="zs-settings-card"><div class="zs-settings-row"><span class="zs-settings-copy">Показывать баланс в шапке</span><button aria-checked="false" aria-label="Показывать баланс в шапке" class="zs-sw zs-settings-switch" data-key="showBalance" role="switch"><i></i></button></div></div></section>
+<section class="zs-settings-section"><div class="zs-label">Уведомления</div><div class="zs-settings-card"><div class="zs-settings-row"><span class="zs-settings-copy">Получать уведомления</span><button aria-checked="true" aria-label="Получать уведомления" class="zs-sw zs-settings-switch zs-on" data-key="notifications" role="switch"><i></i></button></div><div class="zs-settings-row" style="opacity: 1;"><span class="zs-settings-copy">Досье готово</span><button aria-checked="true" aria-label="Досье готово" class="zs-sw zs-settings-switch zs-notification-child zs-on" data-key="dossierReady" role="switch"><i></i></button></div><div class="zs-settings-row" style="opacity: 1;"><span class="zs-settings-copy">Ошибка формирования</span><button aria-checked="true" aria-label="Ошибка формирования" class="zs-sw zs-settings-switch zs-notification-child zs-on" data-key="formationError" role="switch"><i></i></button></div><div class="zs-settings-row" style="opacity: 1;"><span class="zs-settings-copy">Пополнение баланса</span><button aria-checked="true" aria-label="Пополнение баланса" class="zs-sw zs-settings-switch zs-notification-child zs-on" data-key="balanceTopup" role="switch"><i></i></button></div><div class="zs-settings-row" style="opacity: 1;"><span class="zs-settings-copy">Новости и обновления сервиса</span><button aria-checked="true" aria-label="Новости и обновления сервиса" class="zs-sw zs-settings-switch zs-notification-child zs-on" data-key="news" role="switch"><i></i></button></div><div class="zs-settings-row" style="opacity: 1;"><span class="zs-settings-copy">Важные уведомления</span><button aria-checked="true" aria-label="Важные уведомления" class="zs-sw zs-settings-switch zs-notification-child zs-on" data-key="important" role="switch"><i></i></button></div></div></section>
+<section class="zs-settings-section"><div class="zs-label">Формирование досье</div><div class="zs-settings-card"><div class="zs-settings-row"><span class="zs-settings-copy">Открывать готовое досье автоматически</span><button aria-checked="false" aria-label="Открывать готовое досье автоматически" class="zs-sw zs-settings-switch" data-key="autoOpen" role="switch"><i></i></button></div><div class="zs-settings-row"><span class="zs-settings-copy">Запоминать последний тариф</span><button aria-checked="true" aria-label="Запоминать последний тариф" class="zs-sw zs-settings-switch zs-on" data-key="rememberTariff" role="switch"><i></i></button></div></div></section>
+<section class="zs-settings-section"><button class="zs-settings-danger" id="zsOpenConfirm" type="button">Удалить данные аккаунта</button></section></div></div></section></div><div aria-hidden="true" class="zs-modal-bg zs-settings-confirm-bg" id="zsConfirmBg">
+<section aria-labelledby="zsConfirmTitle" aria-modal="true" class="zs-settings-confirm" id="zsConfirmDialog" role="dialog" tabindex="-1"><div class="zs-settings-confirm-inner"><header class="zs-modal-head"><h2 class="zs-modal-title" id="zsConfirmTitle">Удалить все данные?</h2><button aria-label="Закрыть подтверждение" class="zs-modal-x" id="zsCloseConfirm" type="button"><svg fill="none" viewBox="0 0 21 21"><path d="M16.45 4.55a.77.77 0 0 0-1.09 0L10.5 9.4 5.64 4.55a.77.77 0 1 0-1.09 1.09L9.4 10.5l-4.85 4.86a.77.77 0 1 0 1.09 1.09l4.86-4.86 4.86 4.86a.77.77 0 0 0 1.09-1.09L11.6 10.5l4.85-4.86a.77.77 0 0 0 0-1.09Z" fill="currentColor"></path></svg></button></header><div class="zs-settings-confirm-copy"><p>Действие необратимо. Досье, заказы, история, настройки и активность в сервисе будут удалены навсегда. Аккаунт Lolzteam не изменится.</p></div><label class="zs-settings-confirm-label" for="zsConfirmInput">Введите «<strong>УДАЛИТЬ</strong>» для подтверждения<input autocomplete="off" class="zs-settings-input" id="zsConfirmInput" spellcheck="false" value=""/></label><div class="zs-settings-confirm-actions"><button class="zs-btn" id="zsCancelConfirm" type="button">Отмена</button><button class="zs-btn zs-settings-delete" disabled="" id="zsDeleteData" type="button">Удалить данные</button></div></div></section></div><div class="zs-modal-bg open"><div class="zs-modal">
+<div class="zs-modal-inner">
+<div class="zs-modal-head">
+<div class="zs-modal-title">Собрать досье</div>
+<button class="zs-modal-x"><svg fill="none" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg"><path d="M16.45 4.55a.77.77 0 00-1.09 0L10.5 9.4 5.64 4.55a.77.77 0 10-1.09 1.09L9.4 10.5l-4.85 4.86a.77.77 0 101.09 1.09l4.86-4.86 4.86 4.86a.77.77 0 001.09-1.09L11.6 10.5l4.85-4.86a.77.77 0 000-1.09z" fill="currentColor"></path></svg></button>
+</div>
+<div class="zs-modal-body"><div class="zs-modal-top">
+<div class="zs-group">
+<div class="zs-lab-row"><span class="zs-label">Пользователь</span></div>
+<div class="zs-user"><div class="zs-user-in">
+<div class="zs-m-row">
+<div class="zs-av"><img alt="" src="./avatar.png"/></div>
+<div class="zs-m-txt">
+<div class="zs-m-name">Doklsi</div>
+<div class="zs-m-sub zs-user-stats"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 512 512"><path d="M256 448c141.4 0 256-93.1 256-208S397.4 32 256 32S0 125.1 0 240c0 45.1 17.7 86.8 47.7 120.9c-1.9 24.5-11.4 46.3-21.4 62.9c-5.5 9.2-11.1 16.6-15.2 21.6c-2.1 2.5-3.7 4.4-4.9 5.7c-.6 .6-1 1.1-1.3 1.4l-.3 .3c-4.6 4.6-5.9 11.4-3.4 17.4c2.5 6 8.3 9.9 14.8 9.9c28.7 0 57.6-8.9 81.6-19.3c22.9-10 42.4-21.9 54.3-30.6c31.8 11.5 67 17.9 104.1 17.9z"></path></svg>920<svg aria-hidden="true" fill="currentColor" viewBox="0 0 512 512"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"></path></svg>0</div>
+</div>
+</div>
+<button class="zs-ghost">Изменить</button>
+</div></div>
+</div>
+<div class="zs-group">
+<div class="zs-lab-row"><span class="zs-label">Доступ к досье <span class="zs-help">?<span class="zs-tip">Кто сможет открыть готовое досье. «Только я» — видно только вам. «По ссылке» — откроют все, у кого есть ссылка. «Для всех» — досье появится в публичном разделе.</span></span></span></div>
+<div class="zs-vis" id="visPills">
+<div class="zs-vis-ind" id="visInd" style="left: 4px; width: 139px;"></div>
+<button class="on" data-vid="private" type="button"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"></path></svg><span>Только я</span></button><button class="" data-vid="unlisted" type="button"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"></path></svg><span>По ссылке</span></button><button class="" data-vid="public" type="button"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M266.3 48.3L232.5 73.6c-5.4 4-8.5 10.4-8.5 17.1l0 9.1c0 6.8 5.5 12.3 12.3 12.3c2.4 0 4.8-.7 6.8-2.1l41.8-27.9c2-1.3 4.4-2.1 6.8-2.1l1 0c6.2 0 11.3 5.1 11.3 11.3c0 3-1.2 5.9-3.3 8l-19.9 19.9c-5.8 5.8-12.9 10.2-20.7 12.8l-26.5 8.8c-5.8 1.9-9.6 7.3-9.6 13.4c0 3.7-1.5 7.3-4.1 10l-17.9 17.9c-6.4 6.4-9.9 15-9.9 24l0 4.3c0 16.4 13.6 29.7 29.9 29.7c11 0 21.2-6.2 26.1-16l4-8.1c2.4-4.8 7.4-7.9 12.8-7.9c4.5 0 8.7 2.1 11.4 5.7l16.3 21.7c2.1 2.9 5.5 4.5 9.1 4.5c8.4 0 13.9-8.9 10.1-16.4l-1.1-2.3c-3.5-7 0-15.5 7.5-18l21.2-7.1c7.6-2.5 12.7-9.6 12.7-17.6c0-10.3 8.3-18.6 18.6-18.6l29.4 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-20.7 0c-7.2 0-14.2 2.9-19.3 8l-4.7 4.7c-2.1 2.1-3.3 5-3.3 8c0 6.2 5.1 11.3 11.3 11.3l11.3 0c6 0 11.8 2.4 16 6.6l6.5 6.5c1.8 1.8 2.8 4.3 2.8 6.8s-1 5-2.8 6.8l-7.5 7.5C386 262 384 266.9 384 272s2 10 5.7 13.7L408 304c10.2 10.2 24.1 16 38.6 16l7.3 0c6.5-20.2 10-41.7 10-64c0-111.4-87.6-202.4-197.7-207.7zm172 307.9c-3.7-2.6-8.2-4.1-13-4.1c-6 0-11.8-2.4-16-6.6L396 332c-7.7-7.7-18-12-28.9-12c-9.7 0-19.2-3.5-26.6-9.8L314 287.4c-11.6-9.9-26.4-15.4-41.7-15.4l-20.9 0c-12.6 0-25 3.7-35.5 10.7L188.5 301c-17.8 11.9-28.5 31.9-28.5 53.3l0 3.2c0 17 6.7 33.3 18.7 45.3l16 16c8.5 8.5 20 13.3 32 13.3l21.3 0c13.3 0 24 10.7 24 24c0 2.5 .4 5 1.1 7.3c71.3-5.8 132.5-47.6 165.2-107.2zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM187.3 100.7c-6.2-6.2-16.4-6.2-22.6 0l-32 32c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l32-32c6.2-6.2 6.2-16.4 0-22.6z"></path></svg><span>Для всех</span></button>
+</div>
+</div>
+<div class="zs-group">
+<div class="zs-lab-row"><span class="zs-label">Тариф</span></div>
+<div class="zs-tariffs"><button class="zs-t on ts-basic" data-tid="basic">
+<div class="zs-glow"></div>
+<div class="zs-t-head">
+<div class="zs-t-ic tariff-3d-icon"><img alt="" aria-hidden="true" src="/images/projects/zelscan/frames/b9c0556ea83c8a82.png"/></div>
+</div>
+<div class="zs-t-name">Базовый</div>
+<div class="zs-t-price"><span class="n">0</span><span class="c">₽</span><s style="color:rgba(255,255,255,.38);font-size:14px;margin-left:8px">9 ₽</s></div>
+<div class="zs-t-sep"></div>
+<div class="zs-t-list-wrap">
+<div class="zs-t-list"><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M10 2L3 5.09V9.6c0 4.49 2.88 8.66 7 10 4.12-1.34 7-5.51 7-10V5.09L10 2zM14.5 9.25h-9v-1.5h9v1.5z" fill="currentColor"></path></svg></span>Разделы: обзор, активность, поведение</div><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M11 1L4 11h5l-1 8 8-10h-5l1-8z" fill="currentColor"></path></svg></span>Ключевые метрики общения</div><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M6 4h10v1.5H6V4zM6 9h10v1.5H6V9zM6 14h7v1.5H6V14zM3 4h1.5v1.5H3V4zM3 9h1.5v1.5H3V9zM3 14h1.5v1.5H3V14z" fill="currentColor"></path></svg></span>Топ тем по просмотрам и реакций</div><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M2 4h16v2H2V4zM2 7h16v8H2V7z" fill="currentColor"></path></svg></span>Круг общения и карта тем</div></div>
+</div>
+</button><button class="zs-t ts-pro" data-tid="pro">
+<div class="zs-glow"></div>
+<div class="zs-t-head">
+<div class="zs-t-ic tariff-3d-icon"><img alt="" aria-hidden="true" src="/images/projects/zelscan/frames/5546f3e3fe10e423.png"/></div>
+<span class="zs-pill green">Хит</span>
+</div>
+<div class="zs-t-name">Полный</div>
+<div class="zs-t-price"><span class="n">0</span><span class="c">₽</span><s style="color:rgba(255,255,255,.38);font-size:14px;margin-left:8px">19 ₽</s></div>
+<div class="zs-t-sep"></div>
+<div class="zs-t-list-wrap">
+<div class="zs-t-list"><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M10 2L3 5.09V9.6c0 4.49 2.88 8.66 7 10 4.12-1.34 7-5.51 7-10V5.09L10 2zM14.5 9.25h-9v-1.5h9v1.5z" fill="currentColor"></path></svg></span>Все 5 разделов отчёта</div><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M11 1L4 11h5l-1 8 8-10h-5l1-8z" fill="currentColor"></path></svg></span>ИИ-портрет: психология и анализ</div><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M6 4h10v1.5H6V4zM6 9h10v1.5H6V9zM6 14h7v1.5H6V14zM3 4h1.5v1.5H3V4zM3 9h1.5v1.5H3V9zM3 14h1.5v1.5H3V14z" fill="currentColor"></path></svg></span>Психологический возраст</div><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M2 4h16v2H2V4zM2 7h16v8H2V7z" fill="currentColor"></path></svg></span>Тёмная триада и Big Five</div><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M10 2l2.09 6.26H18.5l-5.09 3.72 2.09 6.26L10 14.68 4.5 18.24l2.09-6.26L1.5 8.26h6.41L10 2z" fill="currentColor"></path></svg></span>Индекс доверия</div><div class="zs-f"><span class="ic"><svg fill="none" viewBox="0 0 20 20"><path d="M10 2L3 5.09V9.6c0 4.49 2.88 8.66 7 10 4.12-1.34 7-5.51 7-10V5.09L10 2zM14.5 9.25h-9v-1.5h9v1.5z" fill="currentColor"></path></svg></span>Признание ошибок и эмпатия</div></div>
+</div>
+</button></div>
+</div>
+</div>
+<div class="zs-actions" id="orderActions">
+<button class="zs-btn light">Далее</button>
+</div></div>
+</div>
+</div></div></body></html>

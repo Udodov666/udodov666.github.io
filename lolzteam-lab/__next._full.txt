@@ -1,0 +1,68 @@
+1:"$Sreact.fragment"
+2:"static/chunks/8168e576-80c2b0f3f89e1031.js"
+3:"static/chunks/2739-503b7bfc8e58d6a2.js"
+4:"static/chunks/7258-97facec3c8f0262a.js"
+5:"static/chunks/571-9b4c8295c3e17e78.js"
+6:"static/chunks/2331-0849216e3dfb420c.js"
+7:"static/chunks/4877-617a01fc2d868d2d.js"
+8:"static/chunks/733-51a2e8a59e759e9a.js"
+9:"static/chunks/app/lolzteam-lab/page-d360c923c00af503.js"
+a:"LanguageProvider"
+b:I[92331,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"$a"]
+c:"static/chunks/8334-ae333480464e6e56.js"
+d:"static/chunks/app/layout-a1d3e9f101ea3e88.js"
+e:"LightRaysBackground"
+f:I[21540,["6121","$2","2739","$3","7258","$4","8334","$c","2331","$6","7177","$d"],"$e"]
+10:I[92331,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"T"]
+11:"PortfolioSidebar"
+12:I[42928,["6121","$2","2739","$3","7258","$4","8334","$c","2331","$6","7177","$d"],"$11"]
+13:"MobileNavigation"
+14:I[22858,["6121","$2","2739","$3","7258","$4","8334","$c","2331","$6","7177","$d"],"$13"]
+15:I[81726,[],""]
+16:I[41588,[],""]
+17:"static/chunks/app/not-found-f159dad4dac8682c.js"
+18:I[52739,["2739","$3","4345","$17"],""]
+1b:"ZelscanCaseEffects"
+1c:I[45559,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"$1b"]
+1d:I[92424,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"MotionStory"]
+1e:I[53294,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"CaseHud"]
+1f:I[41922,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"CaseBrief"]
+20:I[13322,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"FocusTitle"]
+21:I[83930,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"default"]
+2c:"ViewportBoundary"
+2d:I[5879,[],"$2c"]
+2f:"MetadataBoundary"
+30:I[5879,[],"$2f"]
+31:"$Sreact.suspense"
+33:I[27862,[],"default",1]
+:HL["/_next/static/css/5bac32072494026c.css","style"]
+:HL["/_next/static/css/d9e6cb8efcb145f7.css","style"]
+:HL["/_next/static/css/5afdda3b5fc8346b.css","style"]
+:HL["/_next/static/css/4c073f84b423b384.css","style"]
+:HL["/_next/static/css/e09eb1c6908f8946.css","style"]
+:HL["/_next/static/css/0f6dfaefb6e221a6.css","style"]
+:HL["/_next/static/css/b0d4288c1b1f5bf3.css","style"]
+:HL["/_next/static/css/5dd1aeaec1fc2d17.css","style"]
+:HL["/_next/static/css/90f3da5f107922ed.css","style"]
+:HL["/lolzteam-lab/crop.webp","image",{"fetchPriority":"high"}]
+1a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L1c",null,{"stream":"original","children":["$","$L1d",null,{"project":"lolzteam","children":[["$","$L1e",null,{"project":"lolzteam"}],["$","div",null,{"className":"zx-hero-zone","children":["$","header",null,{"id":"start","className":"lab-width cb-hero scan-cover","children":[["$","div",null,{"className":"cb-title","children":[["$","h1",null,{"children":"Lolzteam"}],["$","p",null,{"children":["$","$L10",null,{"children":"Редактор фото и карусели"}]}]]}],["$","div",null,{"className":"sc-art lzt-cover","children":["$","a",null,{"href":"/lolzteam-lab/demo.html?sample=photo","target":"_blank","rel":"noopener noreferrer","children":[["$","img",null,{"src":"/lolzteam-lab/crop.webp","width":"1940","height":"1310","alt":"Lolzteam","fetchPriority":"high"}],["$","span",null,{"className":"sr-only","children":["$","$L10",null,{"children":"Попробовать редактор"}]}]]}]}]]}]}],["$","div",null,{"className":"lab-width","id":"idea","children":[["$","$L1f",null,{"slug":"lolzteam"}],["$","section",null,{"className":"lab-heading","id":"highlight","children":[["$","$L20",null,{"children":"О проекте"}],["$","div",null,{"children":[["$","p",null,{"children":["$","$L10",null,{"children":"Чтобы показать на форуме, куда нажать, иногда хватает одного скриншота со стрелкой. Но сначала нужно обрезать снимок, закрыть ник и нарисовать саму стрелку. Зачем ради этого открывать ещё одну программу?"}]}],["$","p",null,{"children":["$","$L10",null,{"children":"Сначала я сделал расширение для Lolzteam и перенёс *обработку прямо в сообщение*. Потом добавил карусель, чтобы несколько снимков можно было листать на одном месте."}]}],["$","p",null,{"children":["$","$L10",null,{"children":"Это мой концепт для форума. В демо можно взять готовые фото или загрузить свои и создать пробную тему. Она видна только вам до перезагрузки страницы."}]}],["$","p",null,{"children":["$","a",null,{"className":"lzt-visit","href":"/lolzteam-lab/demo.html","target":"_blank","rel":"noopener noreferrer","children":[["$","$L10",null,{"children":"Попробовать редактор"}],["$","$L21",null,{"ref":"$undefined","iconNode":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]],"className":"lucide-arrow-up-right","aria-hidden":"true","size":16}]]}]}]]}]]}]]}],"$L22","$L23","$L24"]}]}],["$L25","$L26","$L27","$L28","$L29","$L2a"],"$L2b"]}],"p":false,"v":null}}]]
+19:[["children",{"s":"lolzteam-lab","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/5afdda3b5fc8346b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","div",null,{"className":"cv","data-view":"credits","children":["$","$L15",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L16",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],"p":false,"v":null},"c":"$Q1a"}]]
+0:{"P":null,"c":["","lolzteam-lab",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/5bac32072494026c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/d9e6cb8efcb145f7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ru","className":"dark","data-scroll-behavior":"smooth","children":["$","body",null,{"className":"__variable_1535b4 antialiased","children":["$","$Lb",null,{"children":[["$","$Lf",null,{}],["$","a",null,{"className":"skip-link","href":"#main-content","children":["$","$L10",null,{"children":"Перейти к содержанию"}]}],["$","$L12",null,{}],["$","$L14",null,{}],["$","main",null,{"id":"main-content","className":"portfolio-main","tabIndex":-1,"children":["$","div",null,{"className":"main-inner","children":["$","$L15",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L16",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"not-found","children":[["$","p",null,{"className":"eyebrow","children":"404 / A small detour"}],["$","h1",null,{"children":"Not part of the collection."}],["$","p",null,{"children":"This page may have moved. There are still good things to see."}],["$","$L18",null,{"className":"back-link","href":"/#works","children":[["$","svg",null,{"data-prefix":"fas","data-icon":"arrow-left","className":"svg-inline--fa fa-arrow-left","role":"img","viewBox":"0 0 512 512","aria-hidden":"true","ref":"$undefined","children":["$","path",null,{"fill":"currentColor","d":"M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"}]}],"Back to selected works"]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}],["$","div",null,{"className":"bottom-blur","aria-hidden":"true"}]]}]}]}]]}],"p":false,"v":null},"c":"$Q19"},"h":{"r":["$","$1","h",{"children":[null,["$","$L2d",null,{"children":"$L2e"}],["$","$L30",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$31",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$33",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"FyGOeJYVLDYW9sTDnVu5R"}
+34:I[50894,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"Screens"]
+35:I[50894,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"PhotoViewer"]
+36:I[93724,["6121","$2","2739","$3","7258","$4","571","$5","2331","$6","4877","$7","733","$8","6395","$9"],"NextWork"]
+37:I[5879,[],"OutletBoundary"]
+22:["$","section",null,{"className":"lab-width lab-space","id":"editor","data-slider":"card-thin","children":[["$","div",null,{"className":"lab-heading","children":[["$","$L20",null,{"children":"Один клик по фото"}],["$","p",null,{"children":["$","$L10",null,{"children":"На самом снимке я оставил быстрые действия. За угол можно потянуть, чтобы изменить размер. Рядом открывается меню с выравниванием, описанием и ссылкой. Двойной клик или кнопка «Редактировать» открывают фото на весь экран."}]}],["$","p",null,{"children":["$","$L10",null,{"children":"Внизу я собрал инструменты для работы со скриншотами. Можно выделить кнопку рамкой, провести стрелку и добавить пояснение прямо поверх снимка."}]}]]}],["$","$L34",null,{}]]}]
+23:["$","section",null,{"className":"lab-width lab-space","id":"carousel","children":[["$","div",null,{"className":"lab-heading","children":[["$","$L20",null,{"children":"Несколько снимков в одном сообщении"}],["$","p",null,{"children":["$","$L10",null,{"children":"В карусель можно собрать от 2 до 20 фото. Первое становится обложкой. Если перетащить миниатюру, подпись переедет вместе с ней. Любой кадр можно заменить или отредактировать отдельно."}]}],["$","p",null,{"children":["$","$L10",null,{"children":"Ниже та же карусель, что и в тестовой теме. Листайте стрелками или свайпом. Нажмите на снимок, чтобы рассмотреть его целиком."}]}]]}],["$","$L35",null,{}],["$","div",null,{"className":"lab-heading","children":["$","p",null,{"children":["$","a",null,{"className":"lzt-visit","href":"/lolzteam-lab/demo.html?sample=deck","target":"_blank","rel":"noopener noreferrer","children":[["$","$L10",null,{"children":"Собрать карусель"}],["$","$L21",null,{"ref":"$undefined","iconNode":"$1a:0:1:d:r:props:children:0:props:children:props:children:2:props:children:1:props:children:1:props:children:3:props:children:props:children:1:props:iconNode","className":"lucide-arrow-up-right","aria-hidden":"true","size":16}]]}]}]}]]}]
+24:["$","$L36",null,{"project":"lolzteam"}]
+25:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/4c073f84b423b384.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+26:["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/e09eb1c6908f8946.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+27:["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/0f6dfaefb6e221a6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+28:["$","link","3",{"rel":"stylesheet","href":"/_next/static/css/b0d4288c1b1f5bf3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+29:["$","link","4",{"rel":"stylesheet","href":"/_next/static/css/5dd1aeaec1fc2d17.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+2a:["$","link","5",{"rel":"stylesheet","href":"/_next/static/css/90f3da5f107922ed.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+2b:["$","$L37",null,{"children":["$","$31",null,{"name":"Next.MetadataOutlet","children":"$@38"}]}]
+2e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#000000"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+39:I[82566,[],"IconMark"]
+32:[["$","title","0",{"children":"Lolzteam — редактор фото и карусели — Dmitii Udodov"}],["$","meta","1",{"name":"description","content":"Независимый концепт для Lolzteam. Обработка снимков, подписи и карусели в редакторе тем. Попробуйте в браузере без регистрации."}],["$","meta","2",{"name":"application-name","content":"Dmitii Udodov Portfolio"}],["$","meta","3",{"property":"og:title","content":"Lolzteam — редактор фото и карусели — Dmitii Udodov"}],["$","meta","4",{"property":"og:description","content":"Независимый концепт для Lolzteam. Обработка снимков, подписи и карусели в редакторе тем. Попробуйте в браузере без регистрации."}],["$","meta","5",{"property":"og:image","content":"https://udodov666.github.io/lolzteam-lab/crop.webp"}],["$","meta","6",{"property":"og:image:width","content":"1940"}],["$","meta","7",{"property":"og:image:height","content":"1310"}],["$","meta","8",{"property":"og:image:alt","content":"Редактор фото для Lolzteam"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Dmitii Udodov — Independent Web Designer"}],["$","meta","11",{"name":"twitter:description","content":"Независимый веб-дизайнер. Создаю цифровые продукты, интерфейсы и визуальные системы."}],["$","meta","12",{"name":"twitter:image","content":"https://udodov666.github.io/images/projects/rsmine/landing.png"}],["$","link","13",{"rel":"icon","href":"/icon.svg"}],["$","link","14",{"rel":"apple-touch-icon","href":"/icon.svg"}],["$","$L39","15",{}]]
+38:null

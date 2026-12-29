@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zelscan — Три заставки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ededf0;background:#0a0a0b;font:14px/1.35 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}
+main{width:min(1360px,93%,max(820px,124dvh));margin:auto}header,nav,footer,.brand,.cut{display:flex;align-items:center}header,footer{justify-content:space-between}header{height:68px}
+.brand{font-size:21px;font-weight:600;letter-spacing:-.06em;gap:8px}.brand img{width:21px}small{color:#99999f;font-size:13px;font-weight:400;letter-spacing:-.02em}
+button,a{color:inherit;font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid #90abff;outline-offset:3px}
+#stage{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px #ffffff0f}
+video{width:100%;height:100%;display:block;object-fit:contain}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.cut{background:#121214;border-radius:12px;padding:10px 12px;gap:15px;text-align:left;transition:background .22s}
+.cut:hover{background:#1b1b1e}.cut[aria-pressed=true]{background:#222225;box-shadow:inset 0 0 0 1px #ffffff29}
+.cut img{width:clamp(72px,8vw,116px);aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.cut strong{font-size:clamp(15px,1.3vw,19px);font-weight:500;display:block;margin-top:3px;letter-spacing:-.04em}
+footer{padding:18px 0 25px;color:#b1b1b7;gap:16px}
+#loop{display:flex;align-items:center;gap:8px}#loop:before{content:'';width:25px;height:15px;background:#323236;border-radius:10px;background-image:radial-gradient(circle at 8px,#eee 5px,transparent 6px)}#loop[aria-pressed=true]:before{background:#eee radial-gradient(circle at 17px,#222 5px,transparent 6px)}
+a:hover,button:hover{color:white}
+@media(max-width:750px){header{height:55px}main{width:94%}#stage{border-radius:12px}
+nav{gap:6px;margin-top:10px}.cut{display:block;padding:6px 6px 10px}.cut img{width:100%;margin-bottom:3px}.cut strong{font-size:14px;letter-spacing:-.04em}.cut small{display:none}.cut span{display:block;padding-left:3px}footer{font-size:13px;gap:5px}header small{font-size:12px}}
+@media(max-aspect-ratio:1/1){#stage{aspect-ratio:9/16;width:min(100%,38dvh);margin:auto}main{max-width:640px}}
+</style>
+<main>
+<header><div class="brand"><img src="/zelscan-lab/mark.svg" alt="">Zelscan</div><small id="status"></small></header>
+<div id="stage"><video controls autoplay playsinline muted preload="auto"></video></div>
+<nav aria-label="Выбор заставки"></nav>
+<footer><button id="loop" aria-pressed="false">Повторять одну</button><a id="open" target="_blank" rel="noopener">Открыть MP4 ↗</a></footer>
+</main>
+<script>
+const cuts=[['mercury','Ртуть'],['pleats','Плиссе'],['filament','Нити света']]
+const v=document.querySelector('video'),nav=document.querySelector('nav'),loop=document.querySelector('#loop'),portrait=matchMedia('(max-aspect-ratio: 1/1)')
+let active=0,repeat=false
+function choose(index,auto=true){
+ active=index
+ const [slug,title]=cuts[index]
+ for(const [j,btn] of [...nav.children].entries())btn.setAttribute('aria-pressed',j===index)
+ document.querySelector('#status').textContent='0'+(index+1)+' / 03　'+title
+ const path=slug+(portrait.matches?'-mobile':'')+'.mp4'+(slug==='mercury'?'?v=9':'')
+ document.querySelector('#open').href=path
+ history.replaceState(null,'','#'+slug)
+ if(v.getAttribute('src')!==path)v.src=path
+ else v.currentTime=0
+ if(auto)v.play().catch(()=>{})
+}
+cuts.forEach(([slug,title],i)=>{
+ const btn=document.createElement('button')
+ btn.className='cut'
+ btn.innerHTML='<img alt="" src="'+slug+'.webp"><span><small>0'+(i+1)+'</small><strong>'+title+'</strong></span>'
+ btn.onclick=()=>choose(i)
+ nav.append(btn)
+})
+loop.onclick=()=>{repeat=!repeat;loop.setAttribute('aria-pressed',repeat);v.loop=repeat}
+v.onended=()=>choose((active+1)%3)
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===v)return
+ if(['1','2','3'].includes(e.key))choose(Number(e.key)-1)
+ if(['ArrowRight','ArrowLeft'].includes(e.key))choose((active+(e.key==='ArrowRight'?1:2))%3)
+}
+window.onhashchange=()=>{const i=cuts.findIndex(c=>c[0]===location.hash.slice(1));if(i>=0&&i!==active)choose(i)}
+portrait.onchange=()=>choose(active,!v.paused)
+choose(Math.max(0,cuts.findIndex(c=>c[0]===location.hash.slice(1))),!matchMedia('(prefers-reduced-motion: reduce)').matches)
+</script></html>

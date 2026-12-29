@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Night Rise — живое свечение</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body, main, .stage { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+    button {
+      display: block;
+      width: fit-content;
+      min-height: 44px;
+      margin: 10px 0 0 auto;
+      padding: 0 14px;
+      border: 1px solid #303947;
+      border-radius: 100px;
+      background: #101319;
+      color: #bbc6d9;
+      font: 500 12px/1.2 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button[hidden] { display: none; }
+    button:hover { border-color: #61758f; color: #fff; }
+    button:focus-visible { outline: 2px solid #9dbaff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main aria-label="Night Rise — чистый холст">
+    <div class="stage">
+      <canvas id="night-rise" width="206" height="124" role="img" aria-label="Мягкие зелёные волны растворяются в фоне страницы."></canvas>
+      <button type="button" id="motion-toggle" aria-controls="night-rise" hidden>Пауза</button>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const canvas = document.getElementById('night-rise');
+      const context = canvas.getContext('2d');
+      if (!context) return;
+
+      const swatchHeight = 124;
+      const stops = [
+        [0, 0x03061c], [4, 0x02071e], [12, 0x030821], [20, 0x040827],
+        [28, 0x050a2d], [36, 0x050e37], [44, 0x06144c], [50, 0x081a62],
+        [56, 0x0b1f7c], [62, 0x0d2594], [68, 0x132faf], [74, 0x1a3cc6],
+        [80, 0x254ee5], [86, 0x3260f9], [92, 0x5884ff], [98, 0x84abfd],
+        [104, 0xaec6ff], [110, 0xd8e7fb], [116, 0xebf1fe], [122, 0xf0f5ff], [124, 0xf0f5ff],
+      ].map(([y, hex]) => [y, (hex >> 16) * .85, (hex & 255) * .9, (hex >> 8 & 255) * .85]);
+
+      const curtains = [
+        [0, -8.5, -3.4], [.03, -8, -3], [.08, -4.6, -.9], [.135, -3.2, -.6],
+        [.2, 2.2, .3], [.263, 3.9, 1.3], [.325, -.2, -.3], [.383, -3.1, -1.2],
+        [.452, -2.8, -.2], [.515, .5, 1.9], [.578, .15, 2], [.641, .55, 3.4],
+        [.704, 3.15, 3.6], [.767, 6.4, 4.1], [.83, 2.4, 1.5], [.893, -2.6, -.8],
+        [.961, -6.7, -1.8], [1, -8, -2],
+      ];
+
+      const samplesPerUnit = 16;
+      const ramp = new Float32Array((swatchHeight * samplesPerUnit + 1) * 3);
+      let stopIndex = 0;
+      for (let i = 0; i <= swatchHeight * samplesPerUnit; i++) {
+        const y = i / samplesPerUnit;
+        while (y > stops[stopIndex + 1][0]) stopIndex++;
+        const [from, r0, g0, b0] = stops[stopIndex];
+        const [to, r1, g1, b1] = stops[stopIndex + 1];
+        const t = (y - from) / (to - from);
+        ramp[i * 3] = r0 + (r1 - r0) * t;
+        ramp[i * 3 + 1] = g0 + (g1 - g0) * t;
+        ramp[i * 3 + 2] = b0 + (b1 - b0) * t;
+      }
+
+      function ease(t) {
+        t = Math.max(0, Math.min(1, t));
+        return t * t * (3 - 2 * t);
+      }
+
+      const toggle = document.getElementById('motion-toggle');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const loopDuration = 7800;
+      const turn = Math.PI * 2;
+      let surface;
+      let elapsed = 0;
+      let lastFrame = null;
+      let request = 0;
+      const still = location.search === "?still";
+      let visible = true;
+      let playing = !reducedMotion.matches;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const width = Math.max(1, Math.round(Math.min(560, rect.width * (devicePixelRatio || 1))));
+        const height = Math.max(1, Math.round(width * swatchHeight / 206));
+        if (surface?.frame.width === width && surface.frame.height === height) return;
+        canvas.width = width;
+        canvas.height = height;
+
+        const frame = context.createImageData(width, height);
+        const noise = new Float32Array(width * height);
+        let grain = 99817;
+        for (let i = 0; i < noise.length; i++) {
+          grain = (Math.imul(grain, 1664525) + 1013904223) >>> 0;
+          noise[i] = ((grain >>> 24) / 127.5 - 1) * 1.1;
+        }
+
+        const rows = [];
+        for (let y = 0; y < height; y++) {
+          const depth = (y + .5) * swatchHeight / height;
+          if (depth <= 42) continue;
+          const heightRatio = (depth - 42) / (swatchHeight - 42);
+          rows.push({
+            offset: y * width,
+            depth,
+            waveShape: 4 * heightRatio * (1 - heightRatio),
+            glow: ease((depth - 42) / 31),
+          });
+        }
+
+        const columns = [];
+        let segment = 0;
+        for (let x = 0; x < width; x++) {
+          const u = (x + .5) / width;
+          while (u > curtains[segment + 1][0]) segment++;
+          const [from, blueStart, iceStart] = curtains[segment];
+          const [to, blueEnd, iceEnd] = curtains[segment + 1];
+          const t = ease((u - from) / (to - from));
+          const texture = .26 * Math.sin(u * 166) + .17 * Math.cos(u * 289);
+          const blue = blueStart + (blueEnd - blueStart) * t;
+          const ice = iceStart + (iceEnd - iceStart) * t;
+          columns.push({ u, profile: .24 * blue + .18 * ice + texture });
+        }
+        surface = { frame, rows, columns, noise, waveOffsets: new Float32Array(width) };
+        draw();
+      }
+
+      function draw() {
+        if (!surface) return;
+        const { frame, rows, columns, noise, waveOffsets } = surface;
+        const { width, data } = frame;
+        const phase = elapsed / loopDuration * turn;
+        const maxOffset = (swatchHeight - 42) * .22;
+        for (let x = 0; x < width; x++) {
+          const { u, profile } = columns[x];
+          const sweep = u * turn * 1.42 - phase * 2;
+          const crest = Math.sin(sweep + .35 * Math.sin(phase + u * turn));
+          const counterflow = Math.cos(u * turn * 2.85 + phase * 3);
+          const wake = Math.sin(u * turn * 4.6 - phase * 4 + .6);
+          const offset = profile + 11.8 * crest + 3.8 * counterflow + 1.4 * wake;
+          // Keep the depth remapping monotonic so the glow never folds into a detached highlight.
+          waveOffsets[x] = maxOffset * Math.tanh(offset / maxOffset);
+        }
+
+        for (const { offset, depth, waveShape, glow } of rows) {
+          for (let x = 0; x < width; x++) {
+            const sample = Math.round((depth + waveOffsets[x] * waveShape) * samplesPerUnit) * 3;
+            const i = offset + x;
+            const pixel = i * 4;
+            const grain = noise[i];
+            // Cap the icy base so the crest stays a saturated green instead of turning white.
+            const peak = Math.min(ramp[sample + 1], 206);
+            data[pixel] = Math.min(ramp[sample], peak * .3) + grain;
+            data[pixel + 1] = peak + grain;
+            data[pixel + 2] = Math.min(ramp[sample + 2], peak * .56) + grain;
+            data[pixel + 3] = 255 * glow;
+          }
+        }
+        context.putImageData(frame, 0, 0);
+        canvas.dataset.drawn = 'true';
+        frameElement?.dispatchEvent(new Event('hero-glow-draw'));
+      }
+
+      function animate(now) {
+        if(location.search === '?sky' && lastFrame !== null && now-lastFrame < 38){
+          request = requestAnimationFrame(animate);
+          return;
+        }
+        if (lastFrame !== null) elapsed = (elapsed + Math.min(50, now - lastFrame)) % loopDuration;
+        lastFrame = now;
+        draw();
+        request = requestAnimationFrame(animate);
+      }
+
+      function syncPlayback() {
+        toggle.textContent = playing ? 'Пауза' : 'Воспроизвести';
+        if (!still && visible && playing && !document.hidden) {
+          if (!request) request = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(request);
+          request = 0;
+          lastFrame = null;
+        }
+      }
+
+      toggle.addEventListener('click', () => {
+        playing = !playing;
+        syncPlayback();
+      });
+      reducedMotion.addEventListener('change', (event) => {
+        playing = !event.matches;
+        syncPlayback();
+      });
+      document.addEventListener('visibilitychange', syncPlayback);
+      new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;
+        syncPlayback();
+      }).observe(canvas);
+      resize();
+      new ResizeObserver(resize).observe(canvas);
+      syncPlayback();
+    })();
+  </script>
+</body>
+</html>

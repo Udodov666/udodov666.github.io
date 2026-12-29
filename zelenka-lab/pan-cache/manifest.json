@@ -1,0 +1,12 @@
+{
+  "desktop": {
+    "width": 800,
+    "height": 4036,
+    "source_sha256": "d526329b9416ccb6ad906aa502fe1ae96a6906a52314b7c11748c3dea20cf31e"
+  },
+  "mobile": {
+    "width": 195,
+    "height": 5129,
+    "source_sha256": "d526329b9416ccb6ad906aa502fe1ae96a6906a52314b7c11748c3dea20cf31e"
+  }
+}

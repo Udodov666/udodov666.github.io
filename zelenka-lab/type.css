@@ -1,0 +1,7 @@
+@font-face{font-family:'Instrument Serif';src:url(instrument-serif-latin-400-normal.woff2);font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Oranienbaum';src:url(oranienbaum-latin-400-normal.woff2);font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Oranienbaum';src:url(oranienbaum-cyrillic-400-normal.woff2);font-weight:400;font-display:swap;unicode-range:U+0400-052F}
+@font-face{font-family:'Inter';src:url(inter-latin-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Inter';src:url(inter-cyrillic-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0400-052F}
+@font-face{font-family:'Roboto';src:url(roboto-latin-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Roboto';src:url(roboto-cyrillic-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0400-052F}
