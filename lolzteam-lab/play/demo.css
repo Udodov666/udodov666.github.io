@@ -36,3 +36,20 @@ html#XenForo,html#XenForo body{background:#0c0f0e;color-scheme:dark}
  #XenForo .fr-box .fr-toolbar{display:flex;flex-wrap:wrap}
  #XenForo .fr-box .fr-toolbar button.fr-command{margin:0;width:calc(100% / 8);max-width:43px}
 }
+/* Keep the original hit targets and button order. */
+#XenForo .fr-box .fr-toolbar .fr-command[data-cmd]:not([data-cmd=xfInsertImage]):not([data-cmd=carousel]){
+  opacity:.34!important;color:#b5bebc!important;background:transparent!important;
+  cursor:default!important;pointer-events:none
+}
+#XenForo .fr-box .fr-toolbar .fr-command[data-cmd]:is([data-cmd=xfInsertImage],[data-cmd=carousel]):not(:disabled){
+  opacity:1!important;color:#e4e6e5!important
+}
+.fr-toolbar .fal[data-stroke]::before{content:none!important}
+.fr-toolbar .fal[data-stroke] svg{display:block;width:100%;height:100%}
+#XenForo .fr-toolbar .fal[data-stroke]{display:inline-block;width:18px;height:18px;margin:0;vertical-align:middle}
+#XenForo .fr-box .fr-toolbar .fr-command.fr-btn i[data-stroke] svg{margin:0!important;padding:0!important;width:18px!important;height:18px!important;display:block}
+#XenForo .fr-box .fr-toolbar .fr-command.fr-btn i[data-stroke] svg path{fill:none!important;stroke:currentColor!important}
+#XenForo .fr-box .fr-toolbar .fr-command.fr-btn {display:inline-flex;justify-content:center;align-items:center;min-height:40px}
+@media(min-width:641px){#XenForo .fr-box .fr-toolbar .fr-command.fr-btn{width:37px;margin:0}}
+#XenForo .fr-box .fr-toolbar .fr-command.fr-btn{padding:0!important}
+#XenForo .fr-box .fr-toolbar .fr-command.fr-btn>svg{margin:0!important;position:static;float:none}

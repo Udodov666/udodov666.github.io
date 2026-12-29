@@ -47,7 +47,7 @@ function command(name,arg){resume();document.execCommand(name,false,arg);remembe
 function enableBar(){
  for(const b of all('button',bar)){
   const c=b.dataset.cmd
-  const disabled=!!selected||uploading||(!source.hidden&&!['fullscreen','xfBbCode','xfDraft'].includes(c))||(c==='undo'&&!pos)||(c==='redo'&&pos===timeline.length-1)
+  const disabled=!["xfInsertImage","carousel"].includes(c)||!!selected||uploading||(!source.hidden&&!['fullscreen','xfBbCode','xfDraft'].includes(c))||(c==='undo'&&!pos)||(c==='redo'&&pos===timeline.length-1)
   b.classList.toggle('fr-disabled',disabled);b.disabled=disabled;b.setAttribute('aria-disabled',disabled)
  }
 }
@@ -913,3 +913,12 @@ if(store&&!store.started){
  const sample=new URLSearchParams(parent.location.search).get('sample')
  if(sample==='photo'||sample==='deck')window.addEventListener('load',()=>$('#sample-'+sample).click(),{once:true})
 }
+// Toolbar glyphs
+const strokes={"eraser": "M2 14 13 3Q14 2 15 3L21 9Q22 10 21 11L11 21H8L2 15Z M7 9 16 18M11 21H22", "bold": "M6 3H13Q18 3 18 7.4Q18 12 13 12H7M13 12Q20 12 20 16.5Q20 21 14 21H6M8 3V21", "italic": "M10 3H19M5 21H14M9.5 21 14.5 3", "strikethrough": "M18 5C16 2 6 2 6 7Q6 10 11 11 M2 12H22M15 13Q19 14 18 18C17 22 8 22 5 19", "text-height": "M2 7V4H14V7M8 4V20M5 20H11M20 3V21M17 6 20 3 23 6M17 18 20 21 23 18", "adjust": "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 2V22", "align-left": "M3 3H16M3 9H21M3 15H16M3 21H21", "list-ul": "M8 5H22M8 12H22M8 19H22M2 5H3M2 12H3M2 19H3", "list-ol": "M9 5H22M9 12H22M9 19H22M2 3H3V6M2 10C6 9 4 12 2 13H5M2 17H5L3 19Q6 21 2 21", "link": "M10 14Q7 11 11 7L14 4A4.5 4.5 0 0 1 20.4 10.4L17 14M14 10Q17 13 13 17L10 20A4.5 4.5 0 0 1 3.6 13.6L7 10", "image": "M2 4.5H22V19.5H2Z M3 18L9 12L12 15L16.7 10.5L22 16M9 9A1.35 1.35 0 1 1 6.3 9A1.35 1.35 0 1 1 9 9", "smile": "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 10H8.3M16 10H16.3M7.5 15Q12 20 16.5 15", "photo-video": "M4 7V3H22V16H19M4 6H22M8 3V6M14 3V6M19 3V6M1 9H17V21H1ZM2 19L6 15L8 17L12 13L17 18M5 12H5.2", "plus": "M3 12H21M12 3V21", "eye-slash": "M2 2L22 22M3 8Q2 9 1 12Q6 21 16 18M7 6Q16 2 23 12L20 16M8 10Q6 17 14 16M12 8Q16 8 16 12", "undo": "M3 4V10H9M3 10C6 0 21 2 21 12C21 21 10 24 5 17", "redo": "M21 4V10H15M21 10C18 0 3 2 3 12C3 21 14 24 19 17", "brackets": "M8 3H3V21H8M16 3H21V21H16", "magic": "M2 19L15 6L18 9L5 22ZM11 10L14 13M6 3V9M3 6H9M19 1V5M17 3H21M19 15V21M16 18H22", "expand": "M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15", "save": "M3 3H17L21 7V21H3ZM7 3V10H16V3M8 21V14H16V21"}
+for(const node of bar.querySelectorAll('i.fal')){
+ const key=[...node.classList].find(c=>c.startsWith('fa-'))?.slice(3)
+ if(!strokes[key])continue
+ node.dataset.stroke=key
+ node.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(key==='image'?2:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+strokes[key]+'"/></svg>'
+}
+enableBar()
