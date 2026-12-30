@@ -167,7 +167,8 @@
     const width = art.clientWidth;
     const height = art.clientHeight;
     if (!width || !height) return;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const layers = new URLSearchParams(location.search).has('layers');
+    const ratio = Math.min(window.devicePixelRatio || 1, layers && navigator.maxTouchPoints ? 1 : 2);
     const key = `${texture}:${width}:${height}:${ratio}`;
     if (key === lastRender) return;
     lastRender = key;

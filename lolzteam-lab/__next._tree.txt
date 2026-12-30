@@ -1,13 +1,12 @@
-:HL["/_next/static/css/5bac32072494026c.css","style"]
+:HL["/_next/static/css/5ab2596b71cfb43c.css","style"]
 :HL["/_next/static/css/d9e6cb8efcb145f7.css","style"]
 :HL["/_next/static/css/5afdda3b5fc8346b.css","style"]
-:HL["/_next/static/css/6048ed7da2e8c1b0.css","style"]
+:HL["/_next/static/css/a1b4b92dc5ab7aa5.css","style"]
 :HL["/_next/static/css/6aa6b17282fc54d7.css","style"]
 :HL["/_next/static/css/0f6dfaefb6e221a6.css","style"]
 :HL["/_next/static/css/1f05ecf3b1589a45.css","style"]
-:HL["/_next/static/css/5dd1aeaec1fc2d17.css","style"]
+:HL["/_next/static/css/e1078d8d666fa32f.css","style"]
 :HL["/_next/static/css/90f3da5f107922ed.css","style"]
-:HL["/lolzteam-lab/crop.webp","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"lolzteam-lab","h":96,"c":"$Q2"}]]
-0:{"b":"fmbHVYc35KKtwOn-xDe6i","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ZkMjrVoLk0wY3Js5MCmNy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
