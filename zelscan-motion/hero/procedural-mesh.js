@@ -349,6 +349,25 @@ void main(){
    }
  }else if(variant>=7&&variant<=10){
    c=glassField(p,variant,elapsed*6.2831853/10.);
+ }else if(variant==28){
+   float v=sat(frost(p,elapsed,true)*1.54);
+   vec3 ink=mix(vec3(.001,.008,.005),vec3(.012,.23,.142),smoothstep(.02,.48,v));
+   ink=mix(ink,vec3(.038,.612,.372),smoothstep(.38,.84,v));
+   ink=mix(ink,vec3(.54,.995,.741),smoothstep(.8,1.,v));
+   float center=1.-.31*g(x-.5,.32)*g(y-.14,.15);
+   float grain=(hash(gl_FragCoord.xy*.68)-.5)*.047*smoothstep(.0,.32,v);
+   c=(ink+grain)*center*(1.-.33*g(y-.055,.042)-.2*g(y-.19,.052));
+ }else if(variant==27){
+   // Two refracted crests follow the blue and indigo curves of the SurfAI mark.
+   float u=x+.042*sin(t*.81);
+   float d=y-.17+.22*sin(4.8*u+.32*sin(t))+.06*cos(u*9.-t*.63);
+   float e=y+.01-.14*sin(6.*x-t*.59);
+   float left=exp(-5.*(x-.17)*(x-.17)),right=exp(-8.*(x-.91)*(x-.91));
+   float crest=g(abs(d),.19)*(.27+.56*smoothstep(-.09,.011,d))+.34*g(abs(d-.003),.013);
+   float back=g(abs(e),.115)*.54+.16*g(abs(e+.037),.026);
+   vec3 a=vec3(.20,.57,1.)*crest*(.19+.81*left);
+   vec3 b=vec3(.26,.21,1.)*back*(.26+.66*right);
+   c=(a+b+vec3(.045,.065,.27)*g(y,.48))*exp(-y*2.65);
  }else if(variant==26){
    // Grazing light on the two edges of an angled blade.
    float drift=.055*sin(t*.88);
@@ -375,7 +394,7 @@ void main(){
  c+=dither*smoothstep(.001,.035,max(c.r,max(c.g,c.b)));
  outColor=vec4(clamp(c,0.,1.),1.);
 }`;
-const MODES={original:0,rays:1,ceiling:2,horizon:3,mist:4,peak:5,planes:6,auroraGlass:7,violetGlass:8,redShift:9,amberGlass:10,peakBreath:11,peakDrift:12,peakPulse:13,peakTwin:14,orbit:15,duet:16,silk:17,dawn:18,spectrum:19,ice:20,graphite:21,frost:22,frostDark:23,trail:24,pleats:25,edge:26};
+const MODES={original:0,rays:1,ceiling:2,horizon:3,mist:4,peak:5,planes:6,auroraGlass:7,violetGlass:8,redShift:9,amberGlass:10,peakBreath:11,peakDrift:12,peakPulse:13,peakTwin:14,orbit:15,duet:16,silk:17,dawn:18,spectrum:19,ice:20,graphite:21,frost:22,frostDark:23,trail:24,pleats:25,edge:26,surf:27,lolzFrost:28};
 class PortfolioMeshGradient extends HTMLElement{
  static observedAttributes=['mode'];
  active=0;visible=false;raf=0;timer=0;rest=0;clock=0;last=0;lost=false;dirty=true;
